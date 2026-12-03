@@ -26,6 +26,8 @@ VERDE = "#1F9D6B"
 
 FONTE = "Inter"
 ESCALA = 2
+LARGURA_FINAL = 1600  # largura do arquivo enviado ao site
+QUALIDADE = 82       # WebP
 MIN_TXT = 28
 
 _PESOS = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black"}
@@ -177,7 +179,9 @@ class Arte:
                                output_height=self.h * ESCALA)
         return Image.open(io.BytesIO(png)).convert("RGBA")
 
-    def salvar(self, caminho, q=92):
+    def salvar(self, caminho, q=QUALIDADE, largura_final=LARGURA_FINAL):
+        """Renderiza em 2x (nitidez) e exporta reduzido para a web.
+        Padrão: 1600 px de largura (1600x1067 no corpo, 1600x900 na capa), WebP q82, method 6."""
         base = self._png(self._svg(self.fundo))
         if self.sombras:
             m = self._png(self._svg(self.sombras))
@@ -188,6 +192,9 @@ class Arte:
             base = Image.alpha_composite(base, sombra)
         base = Image.alpha_composite(base, self._png(self._svg(self.frente)))
         img = base.convert("RGB")
+        if largura_final and img.width > largura_final:
+            alt = round(img.height * largura_final / img.width)
+            img = img.resize((largura_final, alt), Image.LANCZOS)
         img.save(caminho, "WEBP", quality=q, method=6)
         with open(caminho.rsplit(".", 1)[0] + ".svg", "w") as f:
             f.write(self._svg(self.fundo + self.frente))
