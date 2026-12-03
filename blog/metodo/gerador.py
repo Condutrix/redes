@@ -1,7 +1,7 @@
 """Gerador de imagens do blog Agência Colors (padrão de dez/2026).
 
 Desenha em SVG no tamanho lógico (1200x800 no corpo, 1200x675 na capa),
-renderiza com cairosvg em 2x (2400x1600 / 2400x1350) e salva WebP q92.
+renderiza com cairosvg em 2x para nitidez e exporta 1600 px em WebP q82 (otimizado para a web).
 Sombras de verdade: as formas dos cartões são renderizadas à parte,
 desfocadas no Pillow e coladas entre o fundo e o conteúdo.
 Fonte: Inter (instalada no sistema). Texto mínimo: 28 px no tamanho lógico.
