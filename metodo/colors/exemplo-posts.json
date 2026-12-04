@@ -1,0 +1,89 @@
+[
+ {
+  "arquivo": "colors-2026-12-04-10h.jpg",
+  "dia": "2026-12-04",
+  "layout": "pergunta",
+  "selo": "SEO e GEO",
+  "rodape": "Artigo novo",
+  "titulo": "Como aparecer no *ChatGPT*",
+  "link": "https://agenciacolors.digital/como-aparecer-no-chatgpt/",
+  "pergunta": "Como faço minha empresa aparecer no ChatGPT?",
+  "resposta": "Três coisas abrem o caminho:",
+  "pontos": [
+   "Liberar o robô OAI-SearchBot no site",
+   "Ser encontrada nos buscadores",
+   "Responder as dúvidas com clareza"
+  ],
+  "dado": "900 milhões de usuários por semana no ChatGPT"
+ },
+ {
+  "arquivo": "colors-2026-12-04-16h.jpg",
+  "dia": "2026-12-04",
+  "layout": "lista",
+  "selo": "SEO e GEO",
+  "rodape": "Artigo atualizado",
+  "titulo": "Como aparecer no *Google* em 2026",
+  "link": "https://agenciacolors.digital/como-faco-para-minha-empresa-aparecer-na-pesquisa-do-google/",
+  "itens": [
+   {
+    "icone": "lupa",
+    "titulo": "Site indexado",
+    "texto": "Domínio no Search Console e sitemap enviado"
+   },
+   {
+    "icone": "mapa",
+    "titulo": "Perfil da Empresa",
+    "texto": "Coloca a empresa no mapa e nas buscas locais"
+   },
+   {
+    "icone": "paginas",
+    "titulo": "Conteúdo útil",
+    "texto": "Uma página clara para cada serviço"
+   },
+   {
+    "icone": "raio",
+    "titulo": "Base técnica",
+    "texto": "Site rápido, seguro e bom no celular"
+   },
+   {
+    "icone": "estrela",
+    "titulo": "Autoridade",
+    "texto": "Links e menções em sites confiáveis"
+   },
+   {
+    "icone": "megafone",
+    "titulo": "Google Ads",
+    "texto": "Visibilidade no mesmo dia"
+   }
+  ]
+ },
+ {
+  "arquivo": "colors-2026-12-04-20h.jpg",
+  "dia": "2026-12-04",
+  "layout": "numero",
+  "selo": "Sites",
+  "rodape": "Artigo novo",
+  "titulo": "Quanto custa uma *landing page*?",
+  "link": "https://agenciacolors.digital/quanto-custa-uma-landing-page/",
+  "numero": "R$ 500|a R$ 1.500",
+  "rotulo": "Preço de uma landing page",
+  "nota": "Prazo de 15 a 30 dias úteis",
+  "cartoes": [
+   {
+    "icone": "paginas",
+    "titulo": "Simples",
+    "valor": "R$ 500|a R$ 900"
+   },
+   {
+    "icone": "estrela",
+    "titulo": "Profissional",
+    "valor": "R$ 900|a R$ 1.500"
+   },
+   {
+    "icone": "foguete",
+    "titulo": "De vendas",
+    "valor": "Acima de|R$ 1.500"
+   }
+  ]
+ }
+]
