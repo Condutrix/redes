@@ -1,0 +1,21 @@
+[
+ {"arquivo":"colors-ads-apps.jpg","dia":"2026-12-04","layout":"numero","foto":"03-teste-de-aplicativo","foco":0.5,"foco_y":0.4,
+  "selo":"Aplicativos","rodape":"Sob medida","titulo":"Seu *app* pronto para vender",
+  "link":"https://agenciacolors.digital/desenvolvimento-de-aplicativos/","chamada":"Peça o orçamento do seu app",
+  "numero":"6 a 12|semanas","rotulo":"Do protótipo à publicação de um primeiro app enxuto",
+  "cartoes":[{"titulo":"Plataformas","valor":"iOS e Android"},{"titulo":"Pagamentos","valor":"Pix, cartão e assinatura"},{"titulo":"Integração","valor":"Estoque e WhatsApp"}]},
+ {"arquivo":"colors-ads-sites.jpg","dia":"2026-12-05","layout":"capa","foto":"02-design-de-interfaces","foco":0.5,"foco_y":0.35,
+  "selo":"Criação de sites","rodape":"Layout exclusivo","titulo":"Um site que *trabalha* pelo seu negócio",
+  "link":"https://agenciacolors.digital/criacao-de-site-para-negocios/","chamada":"Peça o orçamento do seu site",
+  "resumo":"Institucional, landing page ou portal, sem modelo pronto. Rápido no celular e pronto para ser encontrado no Google e citado pelas IAs."},
+ {"arquivo":"colors-ads-loja.jpg","dia":"2026-12-06","layout":"lista","foto":"14-catalogo-de-e-commerce","foco":0.55,"foco_y":0.5,
+  "selo":"Loja virtual","rodape":"E-commerce","titulo":"Sua *loja virtual* vendendo todos os dias",
+  "link":"https://agenciacolors.digital/loja-virtual/","chamada":"Peça o orçamento da sua loja",
+  "destaque_foto":"Venda sem depender só de marketplace",
+  "itens":[{"titulo":"Pix, cartão e boleto","texto":"Checkout sem atrito"},{"titulo":"Frete na hora","texto":"Correios e transportadoras"},{"titulo":"Estoque integrado","texto":"Ligado direto à loja"},{"titulo":"Vitrine rápida","texto":"Leve e rápida no celular"}]},
+ {"arquivo":"colors-ads-seo.jpg","dia":"2026-12-07","layout":"manchete","foto":"16-inteligencia-artificial","foco":0.62,"foco_y":0.4,
+  "selo":"SEO e GEO","rodape":"Google e IA","titulo":"Sua empresa no *Google* e nas respostas de IA",
+  "link":"https://agenciacolors.digital/seo/","chamada":"Peça o orçamento de SEO",
+  "pontos":["Google, AI Overviews e Modo IA","ChatGPT e Gemini citando você","Auditoria, conteúdo e autoridade"],
+  "dado":{"numero":"6","texto":"frentes trabalhadas juntas todo mês"}}
+]
