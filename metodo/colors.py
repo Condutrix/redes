@@ -1,50 +1,56 @@
-"""Gerador de artes da Agência Colors, versão 2 (posts 1080x1350 para Instagram e Facebook).
+"""Gerador de artes da Agência Colors, versão 3 (posts 1080x1350 para Instagram e Facebook).
 
 Uso:
     python3 metodo/colors.py posts.json pasta_saida
 
-posts.json é uma lista de posts. Cada post escolhe um "layout" pelo tipo do artigo:
+A arte nasce de uma imagem do acervo da marca (metodo/colors/acervo, ver acervo.json):
+a foto ou ilustração é a protagonista, e a tipografia e as cores do kit vão por cima.
+Cada post escolhe um "layout" pelo tipo do artigo:
 
-  capa        página do artigo num navegador (artigo de guia, "o que é", "como fazer")
-  lista       cartões numerados com ícones (passo a passo, checklist, "X formas de")
-  numero      um número grande do artigo e cartões com o detalhe (preço, prazo, dado)
-  pergunta    conversa de chat: pergunta do cliente e resposta curta (dúvida direta, IA)
-  comparacao  2 ou 3 colunas lado a lado (A ou B, plataformas, canais)
-  cena        foto de cena da marca em destaque, sem camaleão (institucional, bastidores)
-  citacao     frase forte do artigo com aspas grandes (opinião, regra de ouro)
+  manchete   foto no alto que escurece para grafite; título grande, até 3 pontos e um
+             dado em vidro sobre a foto (guia, "como fazer", dúvida direta, IA)
+  lista      foto no alto e painel claro com 4 ou 6 itens numerados (passo a passo,
+             checklist, "X formas de")
+  numero     foto no alto e painel laranja com um número grande e 2 ou 3 cartões
+             (preço, prazo, dado do artigo)
+  capa       foto inteira com título e resumo num bloco de vidro embaixo
+             (institucional, bastidores, "o que é")
+  frase      ilustração ou textura de fundo com uma frase forte do artigo (opinião)
 
-Regra do dia: os 3 posts do dia usam 3 layouts diferentes e, quando der, 3 temas de cor
-diferentes. Use só fatos que estão no artigo (preços, prazos, números, nomes).
+Regra do dia: os 3 posts do dia usam 3 layouts diferentes e 3 imagens diferentes do
+acervo, e a imagem tem de combinar com o assunto do artigo (acervo.json traz os temas de
+cada uma). Não repetir a mesma imagem dentro de 7 dias. Use só fatos do artigo.
 
 Campos comuns:
     arquivo   nome do JPEG de saída
-    dia       data do post (AAAA-MM-DD); o gerador avisa se um layout repetir no mesmo dia
+    dia       data do post (AAAA-MM-DD); o gerador avisa se layout ou foto repetirem no dia
     layout    um dos layouts acima
-    tema      "claro" | "grafite" | "laranja" (cada layout tem um padrão)
+    foto      nome da imagem do acervo (sem .jpg), por exemplo "16-inteligencia-artificial"
+    foco      0 a 1, ponto horizontal do recorte da foto (0 esquerda, 1 direita; padrão 0.5)
+    foco_y    0 a 1, ponto vertical do recorte (padrão 0.4)
     selo      categoria curta (vira caixa alta)
     titulo    texto do título; *palavras* entre asteriscos ganham o degradê da marca
     link      endereço do artigo (aparece na barra do rodapé)
     rodape    "Artigo novo" | "Artigo atualizado" (etiqueta no canto de cima)
-    chamada   texto do botão do rodapé (padrão "Leia no blog")
-    camaleao  "sim" | "nao" | "esquerda" | "direita" (se e onde aparece; cada layout tem padrão)
-    imagem    caminho local de uma imagem do artigo (opcional; vira o destaque de capa ou cena)
+    chamada   rótulo da barra do artigo no rodapé (padrão "Leia o artigo completo no blog");
+              escreva uma chamada curta que combine com o artigo: "Leia o guia completo",
+              "Veja o passo a passo no blog", "Veja o que entra no preço"
 
 Campos por layout:
-    capa        resumo (1 a 2 frases), cena (arquivo em colors/cenas, opcional), foco (0 a 1)
-    lista       itens: [{"icone", "titulo", "texto"}] (3 a 6; 5 ou 6 viram grade de 2 colunas)
-    numero      numero ("R$ 500|a R$ 1.500": a barra quebra a linha), rotulo,
-                cartoes: [{"titulo", "valor"}] (2 ou 3), nota (opcional, com ícone de relógio)
-    pergunta    pergunta, resposta, pontos: [texto] (2 a 4), dado (opcional), janela (opcional)
-    comparacao  colunas: [{"nome", "icone", "destaque": true/false, "linhas": [[rotulo, valor]]}]
-    cena        cena (arquivo em colors/cenas), foco (0 a 1), texto, tags
-    citacao     frase, autor
-
-Ícones (iguais aos das imagens do site): ver colors/icones.json e ICONES abaixo.
+    manchete  pontos: [texto] (até 3), dado: {"numero": "900 mi", "texto": "..."} (opcional)
+    lista     itens: [{"titulo", "texto"}] (4 ou 6), destaque_foto (selo sobre a foto, opcional)
+    numero    numero ("R$ 500|a R$ 1.500": a barra quebra a linha), rotulo,
+              cartoes: [{"titulo", "valor"}] (2 ou 3), nota (opcional)
+    capa      resumo (1 ou 2 frases)
+    frase     frase, autor (opcional)
 
 Regras da marca (Guia da Marca Agência Colors): logo pronta (nunca redesenhar, sem sombra),
-logo branca sobre laranja, Space Grotesk nos títulos, Inter nos textos, Kanit só na logo,
-camaleão sempre inteiro (pode olhar para os dois lados), laranja como cor principal, sem travessão.
+logo branca sobre foto escura ou laranja, Space Grotesk nos títulos, Inter nos textos,
+laranja como cor principal, sem travessão. As imagens do acervo recebem só um acabamento leve
+(contraste, cor e um grão fino) e nunca ampliação forte. Não use imagens com a logo dentro
+nem recortes que cortem o camaleão ao meio (acervo.json só traz as que servem).
 """
+
 import io
 import json
 import os
@@ -432,344 +438,377 @@ def lado_camaleao(post, padrao):
     return v
 
 
+
+
+# ---------------------------------------------------------------- versão 3: acervo + acabamento
+import math
+import random
+from PIL import ImageEnhance
+
+GRAFITE_FUNDO = "#15171C"
+CREME = "#F7F3EE"
+ACERVO = os.path.join(BASE, "acervo")
+
+
+def caminho_foto(nome):
+    if os.path.isabs(nome) and os.path.exists(nome):
+        return nome
+    n = nome[:-4] if nome.endswith(".jpg") else nome
+    p = os.path.join(ACERVO, n + ".jpg")
+    if not os.path.exists(p):
+        raise SystemExit(f"foto do acervo não encontrada: {nome} (veja metodo/colors/acervo.json)")
+    return p
+
+
+def tratar(im):
+    """Acabamento leve da marca: contraste, cor e um toque quente nas altas luzes."""
+    im = ImageEnhance.Contrast(im).enhance(1.07)
+    im = ImageEnhance.Color(im).enhance(1.05)
+    quente = Image.new("RGB", im.size, (255, 122, 48))
+    return Image.blend(im, quente, 0.035)
+
+
+def foto(img, nome, box, foco=0.5, foco_y=0.4, raio=0):
+    im = tratar(Image.open(caminho_foto(nome)).convert("RGB"))
+    x0, y0, x1, y1 = box
+    bw, bh = round((x1 - x0) * S), round((y1 - y0) * S)
+    esc = max(bw / im.width, bh / im.height)
+    im = im.resize((max(bw, round(im.width * esc)), max(bh, round(im.height * esc))), Image.LANCZOS)
+    lx, ly = round((im.width - bw) * foco), round((im.height - bh) * foco_y)
+    im = im.crop((lx, ly, lx + bw, ly + bh)).convert("RGBA")
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, im.width - 1, im.height - 1], radius=raio * S, fill=255)
+    img.paste(im, (round(x0 * S), round(y0 * S)), mask)
+
+
+def degrade_v(img, box, cor, a0, a1, meio=None):
+    """Retângulo com degradê vertical de opacidade (a0 no topo, a1 embaixo)."""
+    x0, y0, x1, y1 = box
+    stops = f'<stop offset="0" stop-color="{cor}" stop-opacity="{a0}"/>'
+    if meio:
+        stops += f'<stop offset="{meio[0]}" stop-color="{cor}" stop-opacity="{meio[1]}"/>'
+    stops += f'<stop offset="1" stop-color="{cor}" stop-opacity="{a1}"/>'
+    svg(img, f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="url(#dv)"/>',
+        f'<linearGradient id="dv" x1="0" x2="0" y1="0" y2="1">{stops}</linearGradient>')
+
+
+def vidro(img, box, raio, tinta=(20, 22, 28), a=0.42, blur=22, borda=(255, 255, 255, 46)):
+    """Cartão de vidro: desfoca o que está atrás e aplica uma tinta."""
+    x0, y0, x1, y1 = [round(v * S) for v in box]
+    pedaco = img.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(blur * S))
+    tinta_l = Image.new("RGBA", pedaco.size, tinta + (round(255 * a),))
+    pedaco.alpha_composite(tinta_l)
+    mask = Image.new("L", pedaco.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, pedaco.width - 1, pedaco.height - 1], radius=raio * S, fill=255)
+    img.paste(pedaco, (x0, y0), mask)
+    if borda:
+        caixa(img, box, raio, (0, 0, 0, 0), borda=borda, borda_w=1.5)
+
+
+def espiral(img, cx, cy, r, voltas=2.6, cores=("#FF4700", "#FFAB42"), w=2.4, a=0.6, giro=0):
+    """Espiral do rabo do camaleão, em linha fina, como assinatura gráfica."""
+    pts = []
+    n = 260
+    b = math.log(r / 8) / (voltas * 2 * math.pi)
+    for i in range(n + 1):
+        th = i / n * voltas * 2 * math.pi
+        rr = 8 * math.exp(b * th)
+        pts.append(f"{cx + rr*math.cos(th+giro):.1f},{cy + rr*math.sin(th+giro):.1f}")
+    svg(img, f'<polyline points="{" ".join(pts)}" fill="none" stroke="url(#ep)" stroke-width="{w}" '
+             f'stroke-linecap="round" stroke-opacity="{a}"/>',
+        f'<linearGradient id="ep" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="{cores[0]}"/>'
+        f'<stop offset="1" stop-color="{cores[1]}"/></linearGradient>')
+
+
+def grao(img, a=7):
+    """Grão fino de filme, para tirar o ar de imagem plana."""
+    random.seed(7)
+    w, h = img.size[0] // 2, img.size[1] // 2
+    ruido = Image.effect_noise((w, h), 40).resize(img.size, Image.BILINEAR)
+    lay = Image.merge("RGBA", (ruido, ruido, ruido, Image.new("L", img.size, a)))
+    img.alpha_composite(lay)
+
+
+def texto_esp(img, xy, txt, f, cor, esp=0.12):
+    """Texto com espaçamento entre letras (rótulos em caixa alta)."""
+    x, y = xy
+    tam = f.size / S
+    for ch in txt:
+        texto(img, (x, y), ch, f, cor)
+        x += larg(ch, f) + tam * esp
+    return x
+
+
+def larg_esp(txt, f, esp=0.12):
+    return sum(larg(ch, f) for ch in txt) + len(txt) * f.size / S * esp
+
+
+def topo(img, post, logo="logo-principal-branca.png", tag_escura=True):
+    imagem(img, "logos/" + logo, M, 56, largura=210)
+    f = fonte("texto", 17, 700)
+    txt = post.get("rodape", "Artigo novo").upper()
+    w = larg_esp(txt, f, 0.14) + 58
+    x1 = W - M
+    if tag_escura:
+        vidro(img, (x1 - w, 62, x1, 106), 22, a=0.38)
+        cor = BRANCO
+    else:
+        caixa(img, (x1 - w, 62, x1, 106), 22, BRANCO)
+        cor = GRAFITE
+    svg(img, f'<circle cx="{x1-w+24}" cy="84" r="5.5" fill="{LARANJA}"/>')
+    texto_esp(img, (x1 - w + 38, 90.5), txt, f, cor, 0.14)
+
+
+def rotulo(img, txt, x, y, cor, ponto=LARANJA):
+    """Categoria em caixa alta com um traço laranja antes."""
+    f = fonte("texto", 19, 800)
+    svg(img, f'<rect x="{x}" y="{y-8}" width="34" height="4" rx="2" fill="{ponto}"/>')
+    return texto_esp(img, (x + 48, y), txt.upper(), f, cor, 0.16)
+
+
+def cta(img, post, estilo="escuro", y0=1186, y1=1290):
+    """Chamada do artigo: rótulo, endereço do artigo e botão de seta. Liga o post ao site."""
+    link = post.get("link", "agenciacolors.digital").replace("https://", "").replace("http://", "").rstrip("/")
+    chamada = post.get("chamada", "Leia o artigo completo no blog")
+    if estilo == "escuro":
+        vidro(img, (M, y0, W - M, y1), 30, a=0.30, borda=(255, 255, 255, 40))
+        c_rot, c_dom, c_slug, bot, bot2, seta_c = AMBAR, BRANCO, "#AEB3BF", "#FF4700", "#FFAB42", BRANCO
+    elif estilo == "claro":
+        sombra(img, (M, y0, W - M, y1), 30, cor=(38, 42, 51, 40), blur=20, off=10)
+        caixa(img, (M, y0, W - M, y1), 30, BRANCO)
+        c_rot, c_dom, c_slug, bot, bot2, seta_c = "#E8410F", GRAFITE, "#7A808D", "#FF4700", "#FF8A12", BRANCO
+    else:  # laranja
+        sombra(img, (M, y0, W - M, y1), 30, cor=(90, 20, 0, 70), blur=20, off=10)
+        caixa(img, (M, y0, W - M, y1), 30, GRAFITE)
+        c_rot, c_dom, c_slug, bot, bot2, seta_c = AMBAR, BRANCO, "#AEB3BF", "#FFFFFF", "#FFE3D2", "#E8410F"
+    cy = (y0 + y1) / 2
+    r = (y1 - y0) / 2 - 12
+    bx = W - M - 12 - r
+    svg(img, f'<circle cx="{bx}" cy="{cy}" r="{r}" fill="url(#bt)"/>',
+        f'<linearGradient id="bt" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="{bot}"/>'
+        f'<stop offset="1" stop-color="{bot2}"/></linearGradient>')
+    seta(img, bx - 19, cy - 19, seta_c, 38)
+    x = M + 34
+    fr = fonte("texto", 17, 800)
+    texto_esp(img, (x, cy - 10), chamada.upper(), fr, c_rot, 0.13)
+    fd, fl = fonte("texto", 24, 700), fonte("texto", 24, 500)
+    maxw = bx - r - 24 - x
+    dominio, _, resto = link.partition("/")
+    resto = "/" + resto if resto else ""
+    if resto and larg(dominio + resto, fl) > maxw:
+        while resto and larg(dominio + resto + "…", fl) > maxw:
+            resto = resto[:-1]
+        resto = resto.rstrip("-/") + "…"
+    texto(img, (x, cy + 26), dominio, fd, c_dom)
+    if resto:
+        texto(img, (x + larg(dominio, fd), cy + 26), resto, fl, c_slug)
+
+
+def titulo_v3(img, txt, x, y_topo, maxw, cor, destaque, tmax=104, tmin=56, max_linhas=3, lh=1.0):
+    t = {"titulo": cor, "destaque": destaque}
+    escolha = None
+    for tam in range(tmax, tmin - 1, -2):
+        ft = fonte("titulo", tam, 700)
+        linhas = quebrar_titulo(txt, ft, maxw)
+        if len(linhas) <= max_linhas and all(larg(" ".join(w for w, _ in l), ft) <= maxw for l in linhas):
+            if escolha is None:
+                escolha = (tam, ft, linhas)
+            if len(linhas) == 1 or len(linhas[-1]) > 1:
+                escolha = (tam, ft, linhas)
+                break
+            if tam < escolha[0] - 12:
+                break
+    if escolha is None:
+        ft = fonte("titulo", tmin, 700)
+        escolha = (tmin, ft, quebrar_titulo(txt, ft, maxw))
+    tam, ft, linhas = escolha
+    y = y_topo + tam * 0.76
+    for linha in linhas:
+        xx = x
+        for i, (w, dest) in enumerate(linha):
+            if dest and destaque[0] != destaque[-1]:
+                texto_degrade(img, (xx, y), w, ft, destaque)
+            else:
+                texto(img, (xx, y), w, ft, destaque[0] if dest else cor)
+            xx += larg(w + (" " if i < len(linha) - 1 else ""), ft)
+        y += tam * lh
+    return y - tam * lh + tam * 0.24  # base visual da última linha
+
+
+def multilinha(img, txt, x, y, maxw, f, cor, lh, max_linhas=3):
+    for ln in quebrar(txt, f, maxw)[:max_linhas]:
+        texto(img, (x, y), ln, f, cor)
+        y += lh
+    return y - lh
+
+
 # ---------------------------------------------------------------- layouts
-def l_capa(img, t, post):
-    """Página do artigo num navegador: conversa direto com o site."""
-    lado = lado_camaleao(post, "direita")
-    selo(img, t, post.get("selo", "Blog"), M, 190)
-    janela = (M, 300, W - M, 1172)
-    brilho(img, W / 2, 760, 560, 420, t["brilho"], t["brilho_a"])
-    sombra(img, janela, 30, cor=t["sombra"], blur=34, off=20)
-    caixa(img, janela, 30, BRANCO)
-    x0, y0, x1, y1 = janela
-    caixa(img, (x0, y0, x1, y0 + 64), 30, "#F1F2F6")
-    caixa(img, (x0, y0 + 34, x1, y0 + 64), 0, "#F1F2F6")
-    svg(img, "".join(f'<circle cx="{x0+34+i*24}" cy="{y0+32}" r="7" fill="{c}"/>'
-                     for i, c in enumerate(["#FF5F57", "#FEBC2E", "#28C840"])))
-    caixa(img, (x0 + 120, y0 + 14, x1 - 24, y0 + 50), 18, BRANCO)
-    icone(img, "escudo", x0 + 144, y0 + 32, tam=18, cor="#2BA84A", fundo=None)
-    link = post.get("link", "agenciacolors.digital").replace("https://", "").rstrip("/")
-    fl = fonte("texto", 19, 500)
-    while larg(link, fl) > (x1 - x0 - 210):
-        link = link[:-2] + "…"
-    texto(img, (x0 + 166, y0 + 39), link, fl, "#4B5160")
-    hx0, hy0, hx1, hy1 = x0, y0 + 64, x1, y0 + 440
-    if post.get("imagem") and os.path.exists(post["imagem"]):
-        foto_recortada(img, post["imagem"], (hx0, hy0, hx1, hy1))
-    else:
-        cena = post.get("cena", "escritorio-virtual-claro.jpg")
-        foto_recortada(img, cena if "/" in cena else "cenas/" + cena, (hx0, hy0, hx1, hy1), foco=post.get("foco", 0.5),
-                       foco_y=post.get("foco_y", 0.5))
-    caixa_degrade(img, (hx0, hy1 - 6, hx1, hy1 + 2), 0, list(DEGRADE_LOGO))
-    tx = x0 + 44
-    tt = dict(t, destaque=("#FF470D", LARANJA_CLARO))
-    yb = titulo(img, tt, post["titulo"], tx, hy1 + 40, (x1 - x0) - 88, tmax=62, tmin=42, max_linhas=3, cor=GRAFITE)
-    f = fonte("texto", 26, 400)
-    yr = paragrafo(img, post.get("resumo", ""), tx, yb + 58, (x1 - x0) - 88, f, "#4B5160", 38, max_linhas=3)
-    yl = max(yr + 40, y1 - 90)
-    for i, wl in enumerate([0.88, 0.64]):
-        if yl + i * 28 + 12 < y1 - 30:
-            caixa(img, (tx, yl + i * 28, tx + (x1 - x0 - 88) * wl, yl + i * 28 + 12), 6, "#ECEEF2")
-    if lado:
-        cx = W - M - 150 if lado == "direita" else M + 150
-        camaleao(img, cx, y0 + 4, 300, olha="esquerda" if lado == "direita" else "direita")
+def l_manchete(img, post):
+    hf = 905
+    foto(img, post["foto"], (0, 0, W, hf), post.get("foco", 0.5), post.get("foco_y", 0.4))
+    caixa(img, (0, hf - 4, W, H), 0, GRAFITE_FUNDO)
+    degrade_v(img, (0, 0, W, 260), "#0E1014", 0.62, 0)
+    degrade_v(img, (0, 380, W, hf), GRAFITE_FUNDO, 0, 1, meio=(0.55, 0.72))
+    brilho(img, W - 120, 120, 520, 360, "#FF5A1F", 0.20)
+    espiral(img, W - 150, 1010, 210, 2.4, ("#FF4700", "#FFD60A"), 2.2, 0.32, giro=1.2)
+    dado = post.get("dado")
+    if dado:
+        bx0, by0, bx1, by1 = W - M - 360, 300, W - M, 486
+        vidro(img, (bx0, by0, bx1, by1), 28, a=0.34)
+        fn = fonte("titulo", 76, 700)
+        texto_degrade(img, (bx0 + 30, by0 + 96), dado["numero"], fn, ["#FF8A12", "#FFC233", "#FFD60A"])
+        multilinha(img, dado["texto"], bx0 + 32, by0 + 136, bx1 - bx0 - 60, fonte("texto", 21, 500), "#E9EBF0", 28, 2)
+    topo(img, post)
+    y = 650
+    rotulo(img, post.get("selo", ""), M, y, AMBAR)
+    yb = titulo_v3(img, post["titulo"], M, y + 26, W - 2 * M - 40, BRANCO, ("#FF6A1F", "#FFAB42", "#FFD60A"),
+                   tmax=112, tmin=70, max_linhas=2, lh=0.98)
+    pontos = post.get("pontos", [])[:3]
+    if pontos:
+        fp = fonte("texto", 27, 600)
+        fnum = fonte("titulo", 24, 700)
+        yy = yb + 64
+        passo = min(66, (1150 - yy) / len(pontos))
+        for i, p in enumerate(pontos):
+            svg(img, f'<circle cx="{M+20}" cy="{yy-9}" r="20" fill="none" stroke="#FF8A12" stroke-width="2"/>')
+            texto(img, (M + 20, yy - 1), str(i + 1), fnum, "#FFC233", anchor="ms")
+            texto(img, (M + 60, yy), p, fp, "#F1F2F5")
+            yy += passo
+    cta(img, post, "escuro")
 
 
-def l_lista(img, t, post):
+def l_lista(img, post):
+    hf = 600
+    foto(img, post["foto"], (0, 0, W, hf), post.get("foco", 0.5), post.get("foco_y", 0.4))
+    degrade_v(img, (0, 0, W, 240), "#0E1014", 0.55, 0)
+    topo(img, post)
     itens = post["itens"][:6]
-    lado = lado_camaleao(post, "nao" if len(itens) >= 5 else "direita")
-    selo(img, t, post.get("selo", "Blog"), M, 190)
-    maxw = W - 2 * M - (290 if lado else 0)
-    yb = titulo(img, t, post["titulo"], M, 266, maxw, tmax=80, tmin=52, max_linhas=3)
-    n = len(itens)
-    if not lado:
-        pontos_grade(img, W - M - 236, 150, 10, 5, 26, LARANJA, a=0.22)
-    gy0 = max(yb + 70, 500)
-    gy1 = 1176
-    brilho(img, W / 2, (gy0 + gy1) / 2, 560, 360, t["brilho"], t["brilho_a"])
-    if n >= 5:
-        gap = 20
-        rows = (n + 1) // 2
-        cw = (W - 2 * M - gap) / 2
-        ch = (gy1 - gy0 - gap * (rows - 1)) / rows
-        for k, it in enumerate(itens):
-            bx0 = M + (k % 2) * (cw + gap)
-            by0 = gy0 + (k // 2) * (ch + gap)
-            box = (bx0, by0, bx0 + cw, by0 + ch)
-            sombra(img, box, 26, cor=t["sombra"], blur=18, off=10)
-            caixa(img, box, 26, t["cartao"], borda=t["linha"] if post["tema"] == "grafite" else None)
-            icone(img, it.get("icone", "check"), bx0 + 56, by0 + 54, tam=32, fundo=LARANJA, fundo2=LARANJA_CLARO, r=29)
-            texto(img, (bx0 + cw - 28, by0 + 68), f"{k+1:02d}", fonte("titulo", 40, 700), t["numero"], anchor="rs")
-            ft = fonte("titulo", 28, 700)
-            yt = by0 + 122
-            for ln in quebrar(it["titulo"], ft, cw - 60)[:2]:
-                texto(img, (bx0 + 30, yt), ln, ft, t["cartao_txt"])
-                yt += 33
-            if it.get("texto"):
-                sobra = int((by0 + ch - 16 - yt) // 28) + 1
-                paragrafo(img, it["texto"], bx0 + 30, yt, cw - 58, fonte("texto", 21, 400), t["cartao_suave"], 28, max(1, sobra))
-    else:
-        gap = 18
-        ch = min(176, (gy1 - gy0 - gap * (n - 1)) / n)
-        for k, it in enumerate(itens):
-            by0 = gy0 + k * (ch + gap)
-            box = (M, by0, W - M, by0 + ch)
-            sombra(img, box, 26, cor=t["sombra"], blur=18, off=10)
-            caixa(img, box, 26, t["cartao"], borda=t["linha"] if post["tema"] == "grafite" else None)
-            icone(img, it.get("icone", "check"), M + 66, by0 + ch / 2, tam=38, fundo=LARANJA, fundo2=LARANJA_CLARO, r=34)
-            texto(img, (W - M - 34, by0 + ch / 2 + 18), f"{k+1:02d}", fonte("titulo", 48, 700), t["numero"], anchor="rs")
-            tem_txt = bool(it.get("texto"))
-            texto(img, (M + 128, by0 + ch / 2 - 10 if tem_txt else by0 + ch / 2 + 11), it["titulo"],
-                  fonte("titulo", 31, 700), t["cartao_txt"])
-            if tem_txt:
-                paragrafo(img, it["texto"], M + 128, by0 + ch / 2 + 28, W - 2 * M - 250, fonte("texto", 22, 400), t["cartao_suave"], 28, 2)
-    if lado:
-        cx = W - M - 135
-        camaleao(img, cx, gy0 + 6, 260, olha="esquerda")
+    badge = post.get("destaque_foto") or f"{len(itens)} frentes no artigo"
+    fb = fonte("texto", 22, 700)
+    bw = larg(badge, fb) + 90
+    vidro(img, (M, hf - 150, M + bw, hf - 92), 29, a=0.36)
+    svg(img, f'<circle cx="{M+30}" cy="{hf-121}" r="9" fill="{LARANJA}"/>')
+    texto(img, (M + 52, hf - 113), badge, fb, BRANCO)
+    y0 = hf - 56
+    sombra(img, (0, y0, W, H + 60), 46, cor=(20, 20, 20, 60), blur=24, off=-6)
+    caixa(img, (0, y0, W, H + 60), 46, CREME)
+    espiral(img, W - 110, y0 + 150, 170, 2.4, ("#FF4700", "#FFAB42"), 2, 0.22, giro=2.4)
+    rotulo(img, post.get("selo", ""), M, y0 + 70, "#E8410F")
+    yb = titulo_v3(img, post["titulo"], M, y0 + 92, W - 2 * M - 120, GRAFITE, ("#FF470D", "#FF8A12"),
+                   tmax=70, tmin=52, max_linhas=2, lh=1.02)
+    cols = 2
+    rows = math.ceil(len(itens) / cols)
+    gx, gy0, gy1 = 40, yb + 40, 1162
+    cw = (W - 2 * M - gx) / cols
+    ch = (gy1 - gy0) / rows
+    fnum, ft, fx = fonte("titulo", 34, 700), fonte("texto", 25, 700), fonte("texto", 19, 500)
+    for i, it in enumerate(itens):
+        c, r = i % cols, i // cols
+        x = M + c * (cw + gx)
+        y = gy0 + r * ch
+        if r > 0:
+            svg(img, f'<rect x="{x}" y="{y-6}" width="{cw}" height="1.5" fill="#E2DBD2"/>')
+        texto_degrade(img, (x, y + 40), f"{i+1:02d}", fnum, ["#FF4700", "#FFAB42"])
+        texto(img, (x + 62, y + 38), it["titulo"], ft, GRAFITE)
+        multilinha(img, it["texto"], x + 62, y + 66, cw - 66, fx, "#5D6371", 24, 2)
+    cta(img, post, "claro")
 
 
-def l_numero(img, t, post):
-    """Número grande do artigo num cartão grafite, camaleão sobre anéis dentro do cartão e cartões de detalhe."""
-    lado = lado_camaleao(post, "direita")
-    laranja = post["tema"] == "laranja"
-    selo(img, t, post.get("selo", "Blog"), M, 190)
-    yb = titulo(img, t, post["titulo"], M, 266, W - 2 * M, tmax=84, tmin=54, max_linhas=3)
-    cartoes = post.get("cartoes", [])[:3]
-    cy0 = max(yb + 64, 440)
-    cy1 = cy0 + (462 if cartoes else 600)
-    box = (M, cy0, W - M, cy1)
-    sombra(img, box, 36, cor=(60, 15, 0, 130) if laranja else t["sombra"], blur=30, off=18)
-    caixa(img, box, 36, GRAFITE)
-    pontos_grade(img, W - M - 300, cy0 + 40, 10, 4, 26, BRANCO, a=0.09)
-    brilho(img, M + 300, cy0 + 240, 380, 190, LARANJA, 0.24)
-    caixa_degrade(img, (M + 48, cy0 + 46, M + 110, cy0 + 52), 3, list(DEGRADE_LOGO))
-    texto(img, (M + 48, cy0 + 92), post.get("rotulo", "").upper(), fonte("texto", 22, 700), AMBAR)
-    zona_cam = 330 if lado else 0
-    if lado:
-        cx = W - M - 190 if lado == "direita" else M + 190
-        camaleao(img, cx, cy1 - 70, 300, olha="esquerda" if lado == "direita" else "direita", aneis=True,
-                 anel_cor=LARANJA, anel_a=0.6)
-    partes = [p.strip() for p in post["numero"].split("|")]
-    tem_nota = bool(post.get("nota"))
-    topo_n = cy0 + 124
-    fundo_n = cy1 - (108 if tem_nota else 48)
-    area_w = W - 2 * M - 96 - zona_cam
-    x_n = M + 44 if lado != "esquerda" else M + 44 + zona_cam
-    for tam in range(156, 56, -4):
-        fn = fonte("titulo", tam, 700)
-        if all(larg(p, fn) <= area_w for p in partes) and tam * (0.78 + 1.0 * (len(partes) - 1)) <= fundo_n - topo_n:
-            break
-    yn = topo_n + tam * 0.78 + max(0, ((fundo_n - topo_n) - tam * (0.78 + 1.0 * (len(partes) - 1))) / 2)
-    for p in partes:
-        texto_degrade(img, (x_n, yn), p, fn, DEGRADE_LOGO)
-        yn += tam * 1.0
-    if tem_nota:
-        fnota = fonte("texto", 24, 600)
-        caixa(img, (x_n, cy1 - 78, x_n + larg(post["nota"], fnota) + 82, cy1 - 30), 24, (255, 255, 255, 20))
-        icone(img, "relogio", x_n + 26, cy1 - 54, tam=22, cor=GRAFITE, fundo=AMBAR, r=17)
-        texto(img, (x_n + 54, cy1 - 46), post["nota"], fnota, "#E8EAEF")
-    if cartoes:
-        gap = 20
-        n = len(cartoes)
-        cw = (W - 2 * M - gap * (n - 1)) / n
-        ky0, ky1 = cy1 + 28, 1180
-        for k, c in enumerate(cartoes):
-            bx0 = M + k * (cw + gap)
-            b = (bx0, ky0, bx0 + cw, ky1)
-            sombra(img, b, 26, cor=(60, 15, 0, 100) if laranja else t["sombra"], blur=16, off=8)
-            caixa(img, b, 26, BRANCO if laranja else t["cartao"], borda=t["linha"] if post["tema"] == "grafite" else None)
-            icone(img, c.get("icone", "etiqueta"), bx0 + 50, ky0 + 50, tam=26, fundo=LARANJA, fundo2=LARANJA_CLARO, r=24)
-            ft = fonte("texto", 20, 700)
-            lt = quebrar(c["titulo"].upper(), ft, cw - 110)[:2]
-            yt = ky0 + 58 - (len(lt) - 1) * 13
-            for ln in lt:
-                texto(img, (bx0 + 86, yt), ln, ft, "#7A808D" if (laranja or post["tema"] == "claro") else "#AEB3BF")
-                yt += 26
-            partes_v = [v.strip() for v in c["valor"].split("|")]
-            for tamv in range(38, 22, -2):
-                fv = fonte("titulo", tamv, 700)
-                if all(larg(v, fv) <= cw - 52 for v in partes_v):
-                    break
-            yv = ky1 - 34 - (len(partes_v) - 1) * tamv * 1.08
-            for v in partes_v:
-                texto(img, (bx0 + 28, yv), v, fv, GRAFITE if laranja else t["cartao_txt"])
-                yv += tamv * 1.08
+def l_numero(img, post):
+    hf = 640
+    foto(img, post["foto"], (0, 0, W, hf), post.get("foco", 0.5), post.get("foco_y", 0.4))
+    degrade_v(img, (0, 0, W, 240), "#0E1014", 0.5, 0)
+    topo(img, post)
+    nota = post.get("nota")
+    if nota:
+        fb = fonte("texto", 22, 700)
+        bw = larg(nota, fb) + 96
+        vidro(img, (M, hf - 150, M + bw, hf - 92), 29, a=0.40)
+        icone(img, "relogio", M + 32, hf - 121, tam=24, cor="#FFC233", fundo=None)
+        texto(img, (M + 58, hf - 113), nota, fb, BRANCO)
+    y0 = hf - 56
+    sombra(img, (0, y0, W, H + 60), 46, cor=(60, 15, 0, 80), blur=24, off=-6)
+    svg(img, f'<rect x="0" y="{y0}" width="{W}" height="{H-y0+60}" rx="46" fill="url(#nl)"/>',
+        '<linearGradient id="nl" x1="0" x2="0.35" y1="0" y2="1"><stop offset="0" stop-color="#FF6A1F"/>'
+        '<stop offset="0.55" stop-color="#F0500F"/><stop offset="1" stop-color="#C9390A"/></linearGradient>')
+    espiral(img, W - 120, y0 + 190, 230, 2.5, ("#FFFFFF", "#FFD60A"), 2, 0.30, giro=2.0)
+    rotulo(img, post.get("selo", ""), M, y0 + 68, BRANCO, ponto="#FFD60A")
+    yb = titulo_v3(img, post["titulo"], M, y0 + 88, W - 2 * M - 60, BRANCO, (GRAFITE, GRAFITE),
+                   tmax=64, tmin=48, max_linhas=2, lh=1.02)
+    partes = post["numero"].split("|")
+    fn = fonte("titulo", 92, 700)
+    fpeq = fonte("titulo", 50, 600)
+    yn = yb + 128
+    texto(img, (M, yn), partes[0], fn, BRANCO)
+    if len(partes) > 1:
+        texto(img, (M + larg(partes[0], fn) + 22, yn), partes[1], fpeq, "#FFE3D2")
+    if post.get("rotulo"):
+        texto(img, (M, yn + 40), post["rotulo"], fonte("texto", 21, 600), "#FFE3D2")
+    cards = post.get("cartoes", [])[:3]
+    if cards:
+        gx = 18
+        cy0, cy1 = 1150 - 184, 1150
+        cw = (W - 2 * M - gx * (len(cards) - 1)) / len(cards)
+        for i, c in enumerate(cards):
+            x = M + i * (cw + gx)
+            caixa(img, (x, cy0, x + cw, cy1), 24, BRANCO)
+            texto_esp(img, (x + 24, cy0 + 42), c["titulo"].upper(), fonte("texto", 16, 800), "#E8410F", 0.14)
+            vs = c["valor"].split("|")
+            fv = fonte("titulo", 34, 700)
+            fv2 = fonte("texto", 20, 600)
+            if vs[0].startswith("R$"):
+                texto(img, (x + 24, cy0 + 96), vs[0], fv, GRAFITE)
+                if len(vs) > 1:
+                    texto(img, (x + 24, cy0 + 128), vs[1], fv2, "#5D6371")
+            else:  # "Acima de|R$ 1.500"
+                texto(img, (x + 24, cy0 + 70), vs[0], fv2, "#5D6371")
+                texto(img, (x + 24, cy0 + 112), " ".join(vs[1:]), fv, GRAFITE)
+            svg(img, f'<rect x="{x+24}" y="{cy1-28}" width="44" height="5" rx="2.5" fill="url(#cb)"/>',
+                '<linearGradient id="cb" x1="0" x2="1"><stop offset="0" stop-color="#FF4700"/>'
+                '<stop offset="1" stop-color="#FFAB42"/></linearGradient>')
+    cta(img, post, "laranja")
 
 
-def l_pergunta(img, t, post):
-    lado = lado_camaleao(post, "direita")
-    selo(img, t, post.get("selo", "Blog"), M, 190)
-    maxw = W - 2 * M - (300 if lado else 0)
-    yb = titulo(img, t, post["titulo"], M, 266, maxw, tmax=82, tmin=54, max_linhas=3)
-    jy0 = max(yb + 66, 470)
-    janela = (M, jy0, W - M, 1176)
-    brilho(img, W / 2, (jy0 + 1176) / 2, 620, 400, LARANJA, 0.24)
-    sombra(img, janela, 32, cor=(0, 0, 0, 130), blur=30, off=18)
-    caixa(img, janela, 32, "#1B1E25", borda=(255, 255, 255, 34))
-    x0, y0, x1, y1 = janela
-    svg(img, "".join(f'<circle cx="{x0+34+i*22}" cy="{y0+34}" r="6.5" fill="{c}" fill-opacity="0.85"/>'
-                     for i, c in enumerate(["#FF5F57", "#FEBC2E", "#28C840"])))
-    texto(img, ((x0 + x1) / 2, y0 + 41), post.get("janela", "Assistente de IA"), fonte("texto", 20, 600), "#9AA0AD", anchor="ms")
-    caixa(img, (x0, y0 + 66, x1, y0 + 68), 0, (255, 255, 255, 22))
-    # pergunta do cliente
-    fq = fonte("texto", 28, 600)
-    lq = quebrar(post["pergunta"], fq, 560)
-    qw = max(larg(l, fq) for l in lq) + 60
-    qh = 26 + 38 * len(lq) + 14
-    qx1 = x1 - 30
-    qy0 = y0 + 96
-    caixa_degrade(img, (qx1 - qw, qy0, qx1, qy0 + qh), 28, ["#FF6C1F", "#E8410F"])
-    caixa(img, (qx1 - 36, qy0 + qh - 30, qx1, qy0 + qh), 6, "#E8410F")
-    yy = qy0 + 48
-    for l in lq:
-        texto(img, (qx1 - qw + 30, yy), l, fq, BRANCO)
-        yy += 38
-    # resposta
-    ay0 = qy0 + qh + 30
-    svg(img, f'<circle cx="{x0+58}" cy="{ay0+28}" r="28" fill="#2E333D"/>')
-    imagem(img, "logos/icone-ac-cor.png", x0 + 37, ay0 + 11, largura=42)
-    bx0, bx1 = x0 + 104, x1 - 30
-    fr, fp = fonte("texto", 25, 400), fonte("texto", 25, 600)
-    lr = quebrar(post.get("resposta", ""), fr, bx1 - bx0 - 60)[:3]
-    lps = [quebrar(p, fp, bx1 - bx0 - 124)[:2] for p in post.get("pontos", [])[:4]]
-    ah = 46 + 36 * len(lr) + 8 + sum(33 * len(l) + 22 for l in lps) - 22 + 6
-    caixa(img, (bx0, ay0, bx1, ay0 + ah), 28, "#2A2F38")
-    caixa(img, (bx0, ay0, bx0 + 36, ay0 + 36), 6, "#2A2F38")
-    yy = ay0 + 46
-    for l in lr:
-        texto(img, (bx0 + 30, yy), l, fr, "#DADDE4")
-        yy += 36
-    yy += 8
-    for lp in lps:
-        icone(img, "check", bx0 + 48, yy - 8, tam=20, cor=GRAFITE, fundo=AMBAR, r=16)
-        for l in lp:
-            texto(img, (bx0 + 80, yy), l, fp, BRANCO)
-            yy += 33
-        yy += 22
-    if post.get("dado"):
-        dy = ay0 + ah + 26
-        fd = fonte("texto", 22, 600)
-        dw = larg(post["dado"], fd) + 82
-        caixa(img, (bx0, dy, bx0 + dw, dy + 50), 25, (255, 166, 0, 30), borda=(255, 194, 51, 120))
-        icone(img, "grafico", bx0 + 32, dy + 25, tam=24, cor=AMBAR, fundo=None)
-        texto(img, (bx0 + 56, dy + 33), post["dado"], fd, AMBAR)
-    caixa(img, (x0 + 30, y1 - 92, x1 - 30, y1 - 30), 31, "#252932", borda=(255, 255, 255, 28))
-    texto(img, (x0 + 64, y1 - 53), post.get("campo", "Pergunte o que quiser"), fonte("texto", 22, 400), "#7D8391")
-    svg(img, f'<circle cx="{x1-62}" cy="{y1-61}" r="22" fill="{LARANJA}"/>'
-             f'<g transform="translate({x1-74},{y1-73})" fill="none" stroke="#fff" stroke-width="2.6" '
-             f'stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></g>')
-    if lado:
-        camaleao(img, W - M - 150, jy0 + 6, 290, olha="esquerda")
+def l_capa(img, post):
+    foto(img, post["foto"], (0, 0, W, H), post.get("foco", 0.5), post.get("foco_y", 0.4))
+    degrade_v(img, (0, 0, W, 260), "#0E1014", 0.6, 0)
+    degrade_v(img, (0, 470, W, H), GRAFITE_FUNDO, 0, 0.97, meio=(0.38, 0.8))
+    topo(img, post)
+    y = 760
+    rotulo(img, post.get("selo", ""), M, y, AMBAR)
+    yb = titulo_v3(img, post["titulo"], M, y + 26, W - 2 * M - 40, BRANCO, ("#FF6A1F", "#FFAB42", "#FFD60A"),
+                   tmax=100, tmin=64, max_linhas=3, lh=0.98)
+    if post.get("resumo"):
+        multilinha(img, post["resumo"], M, yb + 56, W - 2 * M - 80, fonte("texto", 27, 500), "#E3E5EA", 38, 3)
+    cta(img, post, "escuro")
 
 
-def l_comparacao(img, t, post):
-    lado = lado_camaleao(post, "nao")
-    selo(img, t, post.get("selo", "Blog"), M, 190)
-    yb = titulo(img, t, post["titulo"], M, 266, W - 2 * M - (290 if lado else 0), tmax=78, tmin=52, max_linhas=3)
-    cols = post["colunas"][:3]
-    n = len(cols)
-    gap = 20
-    cw = (W - 2 * M - gap * (n - 1)) / n
-    gy0 = max(yb + 70, 480)
-    gy1 = 1176
-    brilho(img, W / 2, (gy0 + gy1) / 2, 560, 360, t["brilho"], t["brilho_a"])
-    for k, c in enumerate(cols):
-        bx0 = M + k * (cw + gap)
-        dest = c.get("destaque")
-        box = (bx0, gy0 + (0 if dest else 26), bx0 + cw, gy1)
-        sombra(img, box, 28, cor=t["sombra"], blur=20, off=12)
-        if dest:
-            caixa(img, box, 28, GRAFITE if post["tema"] != "grafite" else "#1B1E25", borda=(255, 255, 255, 30))
-        else:
-            caixa(img, box, 28, t["cartao"], borda=t["linha"] if post["tema"] == "grafite" else None)
-        if dest:
-            caixa_degrade(img, (box[0] + 28, box[1] + 18, box[2] - 28, box[1] + 24), 3, list(DEGRADE_LOGO))
-        escuro = dest or post["tema"] == "grafite"
-        txt_cor = BRANCO if escuro else t["cartao_txt"]
-        icone(img, c.get("icone", "check"), bx0 + 58, box[1] + 76, tam=34, fundo=LARANJA, fundo2=LARANJA_CLARO, r=32)
-        fn = fonte("titulo", 31 if n == 3 else 38, 700)
-        yt = box[1] + 160
-        for ln in quebrar(c["nome"], fn, cw - 50)[:2]:
-            texto(img, (bx0 + 28, yt), ln, fn, txt_cor)
-            yt += 37
-        yt += 6
-        linhas = c.get("linhas", [])
-        passo = min(220, (gy1 - 40 - yt) / max(1, len(linhas)))
-        for rot, val in linhas:
-            y_ini = yt
-            caixa(img, (bx0 + 28, yt, bx0 + cw - 28, yt + 2), 0, (255, 255, 255, 40) if escuro else "#ECEDF2")
-            yt += 46
-            texto(img, (bx0 + 28, yt), rot.upper(), fonte("texto", 19, 700), AMBAR if escuro else "#E8410F")
-            yt += 44
-            fv = fonte("titulo", 30 if n == 3 else 34, 700)
-            for ln in quebrar(val, fv, cw - 56)[:3]:
-                texto(img, (bx0 + 28, yt), ln, fv, txt_cor)
-                yt += 36
-            yt = max(yt + 10, y_ini + passo)
-    if lado:
-        camaleao(img, W - M - 135, gy0 + 6, 250, olha="esquerda")
-
-
-def l_cena(img, t, post):
-    """Foto de cena em destaque (escritório com a logo, sala isométrica). Sem camaleão."""
-    arq = post["imagem"] if post.get("imagem") and os.path.exists(post["imagem"]) else post.get("cena", "escritorio-colors.jpg")
-    if "/" not in arq:
-        arq = "cenas/" + arq
-    foto_recortada(img, arq, (0, 0, W, 900), foco=post.get("foco", 0.3), foco_y=post.get("foco_y", 0.5))
-    escura = t["titulo"] == BRANCO
-    base = "#262A33" if escura else "#F8F5F1"
-    svg(img, f'<rect y="520" width="{W}" height="400" fill="url(#fd)"/><rect width="{W}" height="220" fill="url(#ft)"/>',
-        f'<linearGradient id="fd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{base}" stop-opacity="0"/>'
-        f'<stop offset="1" stop-color="{base}" stop-opacity="1"/></linearGradient>'
-        f'<linearGradient id="ft" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.4"/>'
-        f'<stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>')
-    caixa(img, (0, 918, W, H), 0, base)
-    circuito(img, LARANJA, 0.35, "direita", 960)
-    selo(img, t, post.get("selo", "Blog"), M, 800)
-    yb = titulo(img, t, post["titulo"], M, 878, W - 2 * M - 60, tmax=70, tmin=46, max_linhas=2)
-    yy = yb + 54
-    if post.get("texto"):
-        yy = paragrafo(img, post["texto"], M, yy, W - 2 * M - 80, fonte("texto", 27, 400), t["texto"], 38, 3) + 50
-    if post.get("tags"):
-        texto(img, (M, min(yy, 1172)), post["tags"], fonte("texto", 23, 600), LARANJA_CLARO if escura else "#E8410F")
-
-
-def l_citacao(img, t, post):
-    lado = lado_camaleao(post, "direita")
-    selo(img, t, post.get("selo", "Blog"), M, 190)
-    texto_degrade(img, (M - 8, 470), "“", fonte("titulo", 260, 700), DEGRADE_LOGO if post["tema"] != "laranja" else (GRAFITE, GRAFITE))
-    yb = titulo(img, t, post["frase"], M, 410, W - 2 * M, tmax=70, tmin=46, max_linhas=5, peso=600)
-    caixa_degrade(img, (M, yb + 50, M + 90, yb + 58), 4, list(DEGRADE_LOGO) if post["tema"] != "laranja" else [GRAFITE, GRAFITE])
+def l_frase(img, post):
+    foto(img, post["foto"], (0, 0, W, H), post.get("foco", 0.5), post.get("foco_y", 0.4))
+    caixa(img, (0, 0, W, H), 0, (14, 16, 20, 150))
+    topo(img, post)
+    rotulo(img, post.get("selo", ""), M, 430, AMBAR)
+    ff = fonte("titulo", 150, 700)
+    texto_degrade(img, (M - 6, 560), "“", ff, ["#FF4700", "#FFAB42"])
+    yb = titulo_v3(img, post["frase"], M, 560, W - 2 * M - 20, BRANCO, ("#FF6A1F", "#FFAB42", "#FFD60A"),
+                   tmax=76, tmin=52, max_linhas=5, lh=1.08)
     if post.get("autor"):
-        texto(img, (M, yb + 104), post["autor"], fonte("texto", 25, 600), t["texto"])
-    if lado:
-        cx = W - M - 220 if lado == "direita" else M + 220
-        camaleao(img, cx, 1140, 420, olha="esquerda" if lado == "direita" else "direita", aneis=True,
-                 anel_cor=BRANCO if post["tema"] == "laranja" else LARANJA)
+        texto(img, (M, yb + 64), post["autor"], fonte("texto", 24, 600), "#C9CDD6")
+    cta(img, post, "escuro")
 
 
-LAYOUTS = {"capa": (l_capa, "claro"), "lista": (l_lista, "claro"), "numero": (l_numero, "laranja"),
-           "pergunta": (l_pergunta, "grafite"), "comparacao": (l_comparacao, "claro"),
-           "cena": (l_cena, "grafite"), "citacao": (l_citacao, "grafite")}
+LAYOUTS = {"manchete": l_manchete, "lista": l_lista, "numero": l_numero, "capa": l_capa, "frase": l_frase}
 
 
 def arte(post, saida):
-    fn, tema_padrao = LAYOUTS[post.get("layout", "capa")]
-    post = dict(post, layout=post.get("layout", "capa"), tema=post.get("tema", tema_padrao))
-    t = TEMAS[post["tema"]]
-    img = fundo(t["fundo"])
-    if post["tema"] == "laranja":  # contraste: leva o fundo para o laranja da marca, mais escuro embaixo
-        svg(img, f'<rect width="{W}" height="{H}" fill="url(#esc)"/>',
-            '<linearGradient id="esc" x1="0" x2="0.3" y1="0" y2="1"><stop offset="0" stop-color="#F2531A" stop-opacity="0.78"/>'
-            '<stop offset="0.6" stop-color="#E2470F" stop-opacity="0.82"/><stop offset="1" stop-color="#B8340A" stop-opacity="0.9"/></linearGradient>')
-        circuito(img, BRANCO, 0.22, "direita", 520)
-        circuito(img, BRANCO, 0.16, "esquerda", 980)
-    if post["layout"] != "cena":
-        brilho(img, W - 160, 210, 420, 300, t["brilho"], t["brilho_a"] * 0.8)
-    fn(img, t, post)
-    sem_logo = post["layout"] == "cena" and "escritorio-colors" in str(post.get("cena", "escritorio-colors")) and not post.get("imagem")
-    cabecalho(img, dict(t, logo="logo-principal-cor.png") if post["layout"] == "cena" else t, post, logo=not sem_logo)
-    rodape(img, t, post)
+    layout = post.get("layout", "manchete")
+    if layout not in LAYOUTS:
+        raise SystemExit(f"layout desconhecido: {layout} (use {', '.join(LAYOUTS)})")
+    if not post.get("foto"):
+        raise SystemExit(f"{post.get('arquivo')}: falta o campo foto (imagem do acervo)")
+    img = Image.new("RGBA", (W * S, H * S), hexc(GRAFITE_FUNDO))
+    LAYOUTS[layout](img, post)
+    grao(img, 6)
     out = img.convert("RGB").resize((W, H), Image.LANCZOS)
     out.save(saida, "JPEG", quality=95, subsampling=0, optimize=True)
     return saida
@@ -782,10 +821,11 @@ def main():
     posts = json.load(open(sys.argv[1], encoding="utf-8"))
     vistos = {}
     for p in posts:
-        chave = (p.get("dia", ""), p.get("layout"))
-        if chave in vistos:
-            print(f"aviso: layout {p.get('layout')} repetido no mesmo dia ({vistos[chave]} e {p['arquivo']})")
-        vistos[chave] = p["arquivo"]
+        for campo in ("layout", "foto"):
+            chave = (p.get("dia", ""), campo, p.get(campo))
+            if chave in vistos:
+                print(f"aviso: {campo} {p.get(campo)} repetido no mesmo dia ({vistos[chave]} e {p['arquivo']})")
+            vistos[chave] = p["arquivo"]
     os.makedirs(sys.argv[2], exist_ok=True)
     for p in posts:
         caminho = os.path.join(sys.argv[2], p["arquivo"])

@@ -1,6 +1,6 @@
-# Agência Colors: artes dos posts (Instagram e Facebook), versão 2
+# Agência Colors: artes dos posts (Instagram e Facebook), versão 3
 
-Cada post leva para um artigo do blog agenciacolors.digital (novo ou atualizado). A arte conversa com o artigo: mostra os pontos, o número ou a pergunta do próprio texto e traz o endereço do artigo na barra do rodapé.
+Cada post leva para um artigo do blog agenciacolors.digital (novo ou atualizado). A arte nasce de uma imagem do acervo da marca (`acervo/`, com temas em `acervo.json`): a foto ou ilustração é a protagonista, com acabamento leve, e a tipografia, as cores e a logo da marca vão por cima. Toda arte termina na barra do artigo: rótulo da chamada, endereço do artigo e botão de seta.
 
 ## Gerar
 
@@ -14,44 +14,38 @@ Saída: JPEG 1080x1350 (4:5), qualidade 95, sem faixas brancas. Abra e confira c
 
 ## Escolher o layout pelo tipo de artigo
 
-| Layout | Quando usar | Tema padrão | Camaleão |
+| Layout | Quando usar | Como fica | Barra do artigo |
 |---|---|---|---|
-| `pergunta` | dúvida direta, IA, "como faço" | grafite | em pé na janela do chat |
-| `lista` | passo a passo, checklist, "X formas" | claro | 3 ou 4 itens: em cima dos cartões; 5 ou 6: sem |
-| `numero` | preço, prazo, dado forte do artigo | laranja | sobre anéis dentro do cartão do número |
-| `capa` | guia, "o que é", artigo de base | claro | em pé no navegador |
-| `comparacao` | A ou B, canais, plataformas | claro | sem |
-| `cena` | institucional, bastidores, marca | grafite | sem (a cena é o destaque) |
-| `citacao` | frase forte, regra de ouro | grafite | grande sobre anéis |
+| `manchete` | guia, "como fazer", IA, dúvida direta | foto no alto escurecendo para grafite, dado em vidro, título grande e 3 pontos numerados | vidro escuro |
+| `lista` | passo a passo, checklist, "X formas" | foto no alto, painel creme com 4 ou 6 itens numerados 01 a 06 | branca |
+| `numero` | preço, prazo, dado forte | foto no alto, painel laranja com o número grande e 2 ou 3 cartões | grafite |
+| `capa` | institucional, "o que é", bastidores | foto inteira, título e resumo embaixo | vidro escuro |
+| `frase` | opinião, regra de ouro do artigo | fundo do acervo escurecido e frase grande | vidro escuro |
 
 Regras do dia:
-- Os 3 posts do dia (10h, 16h, 20h) usam 3 layouts diferentes e, quando der, 3 temas diferentes. O gerador avisa se o mesmo layout repetir no mesmo `dia`.
+- Os 3 posts do dia (10h, 16h, 20h) usam 3 layouts diferentes e 3 imagens diferentes do acervo. O gerador avisa se layout ou foto repetirem no mesmo `dia`.
+- A imagem tem de combinar com o assunto do artigo (veja os `temas` em `acervo.json`). Não repetir a mesma imagem dentro de 7 dias.
 - Só fatos do artigo: preços, prazos, números e nomes exatamente como estão no texto. Nada inventado.
+- `chamada` escrita para cada artigo, curta e convidativa ("Leia o guia completo", "Veja o passo a passo no blog", "Veja o que entra no preço").
 - Sem travessão.
 
 ## Campos
 
-Comuns: `arquivo`, `dia` (AAAA-MM-DD), `layout`, `tema` (opcional), `selo` (categoria curta), `titulo` (palavras entre `*asteriscos*` ganham destaque), `link` (endereço do artigo), `rodape` (`Artigo novo` ou `Artigo atualizado`), `chamada` (padrão `Leia no blog`), `camaleao` (`sim`, `nao`, `esquerda`, `direita`), `imagem` (caminho local de uma imagem do artigo, opcional).
+Comuns: `arquivo`, `dia` (AAAA-MM-DD), `layout`, `foto` (nome do acervo sem `.jpg`), `foco` e `foco_y` (0 a 1, ponto do recorte; use os sugeridos em `acervo.json`), `selo` (categoria curta), `titulo` (palavras entre `*asteriscos*` ganham o degradê da marca), `link` (endereço do artigo), `rodape` (`Artigo novo` ou `Artigo atualizado`), `chamada`.
 
 Por layout:
-- `pergunta`: `pergunta`, `resposta` (curta), `pontos` (2 a 4 frases curtas), `dado` (opcional).
-- `lista`: `itens` = lista de `{"icone", "titulo", "texto"}` (3 a 6; textos de até ~45 caracteres).
-- `numero`: `numero` (a barra `|` quebra a linha, ex. `R$ 500|a R$ 1.500`), `rotulo`, `nota` (opcional), `cartoes` = 2 ou 3 `{"icone", "titulo", "valor"}` (valor também aceita `|`).
-- `capa`: `resumo` (1 a 2 frases), `cena` (arquivo em `cenas/`), `foco` e `foco_y` (0 a 1, recorte).
-- `comparacao`: `colunas` = 2 ou 3 `{"nome", "icone", "destaque": true/false, "linhas": [["Custo", "Gratuito"], ["Prazo", "De dias a semanas"]]}`.
-- `cena`: `cena` (padrão `escritorio-colors.jpg`), `texto`, `tags` (ex. `Sites · Loja virtual · SEO · Google Ads`).
-- `citacao`: `frase`, `autor` (ex. `Do artigo Como aparecer no Google em 2026`).
-
-Ícones (os mesmos das imagens do site): carrinho, loja, globo, cartao, porcento, servidor, chave, megafone, relogio, check, paginas, paleta, imagem, plug, lupa, raio, etiqueta, navegador, foguete, suporte, calendario, dinheiro, caixa, seta, robo, mapa, grafico, chat, escudo, estrela, link, texto.
+- `manchete`: `pontos` (até 3 frases curtas), `dado` = `{"numero": "900 mi", "texto": "de usuários por semana no ChatGPT"}` (opcional).
+- `lista`: `itens` = 4 ou 6 `{"titulo", "texto"}` (texto de até ~45 caracteres), `destaque_foto` (selo sobre a foto, opcional).
+- `numero`: `numero` (a barra `|` separa número e complemento, ex. `R$ 500|a R$ 1.500`), `rotulo`, `nota` (selo sobre a foto, opcional), `cartoes` = 2 ou 3 `{"titulo", "valor"}` (`R$ 500|a R$ 900` ou `Acima de|R$ 1.500`).
+- `capa`: `resumo` (1 ou 2 frases).
+- `frase`: `frase` (com `*destaque*`), `autor` (ex. `Do guia: como aparecer no ChatGPT`).
 
 Exemplo completo dos 3 posts de um dia: `colors/exemplo-posts.json`.
 
 ## Arquivos da marca
 
-- `logos/`: logo principal colorida e branca, horizontal branca, ícones AC. Sempre o arquivo pronto, sem sombra nem efeito. Sobre laranja, logo branca.
-- `camaleao-dourado.png`: mascote. Sempre inteiro; pode olhar para os dois lados.
-- `cenas/`: `escritorio-colors.jpg` (escritório com a logo, para `cena`) e `escritorio-virtual-claro.jpg` (sala isométrica SITE/SEO/APP/LOJA, melhor na `capa`).
-- `fundos/`: fundos tech claro, grafite e laranja.
+- `acervo/` e `acervo.json`: 21 imagens escolhidas do MIDIA KIT (Drive), com temas, orientação, layouts e foco sugeridos. O catálogo do kit informa que as imagens foram criadas com IA. Ficaram de fora as que têm a logo dentro da imagem e as que cortam o camaleão.
+- `logos/`: logo principal colorida e branca, horizontal branca, ícones AC. Sempre o arquivo pronto, sem sombra nem efeito. Sobre foto escura ou laranja, logo branca.
 - `fontes/`: Space Grotesk (títulos), Inter (textos), Kanit (só na logo).
-- `icones.json`: ícones de traço do site.
 - `cores.json` e `cores.css`: paleta oficial (laranja #FF5A1F, grafite #262A33, âmbar #FFC233, laranja claro #FF8A12, amarelo #FFD60A; degradê da logo #FF4700, #FFAB42, #FFD60A).
+- `camaleao-dourado.png`, `cenas/`, `fundos/`, `icones.json`: arquivos da versão 2, mantidos para consulta.

@@ -1,0 +1,26 @@
+{
+ "_leia": "Imagens do acervo da marca (Drive MIDIA KIT, catálogo 'Imagens criadas com IA'). Escolha pela combinação com o assunto do artigo. Formato: nome (sem .jpg), temas, orientação, layouts que funcionam melhor, foco sugerido e uma nota de recorte. Não repetir a mesma imagem dentro de 7 dias.",
+ "imagens": [
+  {"nome": "01-direcao-de-arte", "temas": ["design", "identidade visual", "criação", "branding"], "orientacao": "horizontal", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.4},
+  {"nome": "02-design-de-interfaces", "temas": ["UX", "UI", "aplicativo", "site", "design"], "orientacao": "vertical", "layouts": ["capa", "frase", "manchete"], "foco": 0.5, "foco_y": 0.35},
+  {"nome": "03-teste-de-aplicativo", "temas": ["aplicativo", "celular", "teste", "usabilidade"], "orientacao": "horizontal", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.4},
+  {"nome": "04-montagem-de-video", "temas": ["vídeo", "redes sociais", "conteúdo", "Reels"], "orientacao": "horizontal", "layouts": ["manchete", "lista"], "foco": 0.5, "foco_y": 0.4},
+  {"nome": "05-ilustracao-digital", "temas": ["ilustração", "criação", "design", "arte"], "orientacao": "vertical", "layouts": ["capa", "frase"], "foco": 0.5, "foco_y": 0.35},
+  {"nome": "06-producao-de-conteudo", "temas": ["conteúdo", "blog", "redação", "marketing de conteúdo", "redes sociais"], "orientacao": "horizontal", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.4},
+  {"nome": "07-reuniao-de-projeto", "temas": ["projeto", "agência", "briefing", "equipe", "freelancer ou agência"], "orientacao": "horizontal", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.4},
+  {"nome": "08-apresentacao-ao-cliente", "temas": ["cliente", "proposta", "orçamento", "estratégia", "consultoria"], "orientacao": "horizontal", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.4},
+  {"nome": "09-conversa-no-mezanino", "temas": ["agência", "bastidores", "institucional", "equipe"], "orientacao": "vertical", "layouts": ["capa", "frase"], "foco": 0.5, "foco_y": 0.35},
+  {"nome": "11-consultoria-em-campo", "temas": ["pequenos negócios", "loja", "empreendedor", "presença digital", "negócio local", "Perfil da Empresa"], "orientacao": "horizontal", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.35},
+  {"nome": "12-sessao-de-planejamento", "temas": ["planejamento", "estratégia", "identidade visual", "projeto", "briefing"], "orientacao": "quadrada", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.45},
+  {"nome": "13-site-responsivo", "temas": ["site", "criação de sites", "landing page", "preço de site", "responsivo"], "orientacao": "horizontal", "layouts": ["numero", "manchete", "lista"], "foco": 0.5, "foco_y": 0.45},
+  {"nome": "14-catalogo-de-e-commerce", "temas": ["loja virtual", "e-commerce", "fotos de produto", "catálogo", "vendas on-line"], "orientacao": "quadrada", "layouts": ["manchete", "numero", "lista"], "foco": 0.55, "foco_y": 0.5},
+  {"nome": "15-busca-e-descoberta", "temas": ["SEO", "Google", "pesquisa", "palavra-chave", "aparecer no Google"], "orientacao": "horizontal", "layouts": ["lista", "manchete", "numero"], "foco": 0.6, "foco_y": 0.45},
+  {"nome": "16-inteligencia-artificial", "temas": ["inteligência artificial", "ChatGPT", "GEO", "IA", "automação"], "orientacao": "horizontal", "layouts": ["manchete", "lista"], "foco": 0.62, "foco_y": 0.4},
+  {"nome": "17-midia-de-performance", "temas": ["tráfego pago", "Google Ads", "Meta Ads", "anúncios", "conversão", "funil"], "orientacao": "vertical", "layouts": ["capa", "manchete", "frase"], "foco": 0.5, "foco_y": 0.3},
+  {"nome": "18-identidade-visual", "temas": ["identidade visual", "logo", "papelaria", "branding", "marca"], "orientacao": "quadrada", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.4},
+  {"nome": "44-arco-de-ambar", "temas": ["fundo", "frase", "opinião", "dica"], "orientacao": "vertical", "layouts": ["frase", "capa"], "foco": 0.5, "foco_y": 0.5, "nota": "fundo claro: em frase e capa o gerador escurece por cima"},
+  {"nome": "48-orbita-azul", "temas": ["fundo", "tecnologia", "frase", "opinião", "hospedagem", "domínio"], "orientacao": "vertical", "layouts": ["frase", "capa"], "foco": 0.5, "foco_y": 0.6},
+  {"nome": "61-nucleo-de-processamento", "temas": ["tecnologia", "hospedagem", "servidor", "desempenho", "velocidade do site", "WordPress"], "orientacao": "quadrada", "layouts": ["manchete", "capa", "numero"], "foco": 0.5, "foco_y": 0.45, "nota": "o camaleão aparece cortado nas bordas: não destacar"},
+  {"nome": "63-arquitetura-de-apps", "temas": ["aplicativo", "UX", "design de interface", "camadas", "desenvolvimento"], "orientacao": "vertical", "layouts": ["capa", "manchete", "frase"], "foco": 0.5, "foco_y": 0.15, "nota": "manter o camaleão inteiro no recorte (foco_y baixo)"}
+ ]
+}
