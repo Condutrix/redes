@@ -1,0 +1,122 @@
+{
+  "marca": "Agência Colors",
+  "cores": {
+    "laranja": {
+      "nome": "Laranja Colors",
+      "hex": "#FF5A1F",
+      "rgb": [
+        255,
+        90,
+        31
+      ],
+      "uso": "Cor principal. Destaques, botões e chamadas."
+    },
+    "grafite": {
+      "nome": "Grafite",
+      "hex": "#262A33",
+      "rgb": [
+        38,
+        42,
+        51
+      ],
+      "uso": "Textos e fundos escuros."
+    },
+    "branco": {
+      "nome": "Branco",
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "uso": "Respiro e fundos claros."
+    },
+    "ambar": {
+      "nome": "Âmbar",
+      "hex": "#FFC233",
+      "rgb": [
+        255,
+        194,
+        51
+      ],
+      "uso": "Brilhos e detalhes"
+    },
+    "laranja-claro": {
+      "nome": "Laranja claro",
+      "hex": "#FF8A12",
+      "rgb": [
+        255,
+        138,
+        18
+      ],
+      "uso": "Degradês"
+    },
+    "amarelo": {
+      "nome": "Amarelo",
+      "hex": "#FFD60A",
+      "rgb": [
+        255,
+        214,
+        10
+      ],
+      "uso": "Ponta do degradê"
+    },
+    "rosa": {
+      "nome": "Rosa",
+      "hex": "#F0314F",
+      "rgb": [
+        240,
+        49,
+        79
+      ],
+      "uso": "Pele do camaleão"
+    },
+    "azul": {
+      "nome": "Azul",
+      "hex": "#35B8F2",
+      "rgb": [
+        53,
+        184,
+        242
+      ],
+      "uso": "Pele do camaleão"
+    },
+    "cinza-texto": {
+      "nome": "Cinza de texto",
+      "hex": "#6B7180",
+      "rgb": [
+        107,
+        113,
+        128
+      ],
+      "uso": "Apoio neutro"
+    },
+    "cinza-claro": {
+      "nome": "Cinza claro",
+      "hex": "#F4F5F8",
+      "rgb": [
+        244,
+        245,
+        248
+      ],
+      "uso": "Apoio neutro"
+    }
+  },
+  "degrades": {
+    "logo": [
+      "#FF470D",
+      "#FF8A12",
+      "#FFD60A"
+    ],
+    "laranja": [
+      "#FFAB42",
+      "#FF6C1F",
+      "#E8410F"
+    ]
+  },
+  "fontes": {
+    "logo": "Kanit ExtraBold e Black (somente na logo)",
+    "titulos": "Space Grotesk",
+    "textos": "Inter"
+  }
+}

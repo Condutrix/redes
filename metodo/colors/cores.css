@@ -1,0 +1,17 @@
+/* Agência Colors: cores e fontes da marca */
+:root {
+  --colors-laranja: #FF5A1F;
+  --colors-grafite: #262A33;
+  --colors-branco: #FFFFFF;
+  --colors-ambar: #FFC233;
+  --colors-laranja-claro: #FF8A12;
+  --colors-amarelo: #FFD60A;
+  --colors-rosa: #F0314F;
+  --colors-azul: #35B8F2;
+  --colors-cinza-texto: #6B7180;
+  --colors-cinza-claro: #F4F5F8;
+  --colors-degrade-logo: linear-gradient(180deg, #FF470D 0%, #FF8A12 50%, #FFD60A 100%);
+  --colors-degrade-laranja: linear-gradient(135deg, #FFAB42 0%, #FF6C1F 50%, #E8410F 100%);
+  --colors-fonte-titulo: "Space Grotesk", system-ui, sans-serif;
+  --colors-fonte-texto: "Inter", system-ui, sans-serif;
+}
