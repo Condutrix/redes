@@ -814,6 +814,44 @@ def arte(post, saida):
     return saida
 
 
+CASAL = {"mulher-cacheada", "homem-barba-oculos", "ilustracao-casal", "ilustracao-mulher-cacheada"}
+SEM_ROSTO = {"maos", "outras-pessoas"}
+
+
+def avisar_rostos(posts):
+    """Avisa quando um rosto do acervo se repete no lote (regra do Wesley, 23/12/2026):
+    não repetir rosto na mesma semana, o casal do kit entra no máximo em 1 post
+    e o camaleão aparece em no máximo um terço dos posts."""
+    try:
+        acervo = json.load(open(os.path.join(BASE, "acervo.json"), encoding="utf-8"))["imagens"]
+    except (OSError, KeyError, ValueError):
+        return
+    pessoas = {e["nome"]: e.get("pessoas", []) for e in acervo}
+    rostos, casal = {}, []
+    for p in posts:
+        nome = p.get("foto", "")
+        nome = nome[:-4] if nome.endswith(".jpg") else nome
+        if nome not in pessoas:
+            print(f"aviso: {p['arquivo']}: foto {nome} sem o campo pessoas no acervo.json")
+            continue
+        quem = [q for q in pessoas[nome] if q not in SEM_ROSTO]
+        if any(q in CASAL for q in quem):
+            casal.append(p["arquivo"])
+        for q in quem:
+            if q in CASAL:
+                continue
+            if q in rostos:
+                print(f"aviso: rosto {q} repetido no lote ({rostos[q]} e {p['arquivo']})")
+            rostos[q] = p["arquivo"]
+    if len(casal) > 1:
+        print(f"aviso: o casal do acervo aparece em {len(casal)} posts do lote (máximo 1): {', '.join(casal)}")
+    cam = [p["arquivo"] for p in posts
+           if any(e["nome"] == (p.get("foto", "")[:-4] if p.get("foto", "").endswith(".jpg") else p.get("foto", "")) and e.get("camaleao")
+                  for e in acervo)]
+    if len(cam) * 3 > len(posts):
+        print(f"aviso: o camaleão aparece em {len(cam)} de {len(posts)} posts do lote (máximo um terço)")
+
+
 def main():
     if len(sys.argv) < 3:
         print(__doc__)
@@ -826,6 +864,7 @@ def main():
             if chave in vistos:
                 print(f"aviso: {campo} {p.get(campo)} repetido no mesmo dia ({vistos[chave]} e {p['arquivo']})")
             vistos[chave] = p["arquivo"]
+    avisar_rostos(posts)
     os.makedirs(sys.argv[2], exist_ok=True)
     for p in posts:
         caminho = os.path.join(sys.argv[2], p["arquivo"])

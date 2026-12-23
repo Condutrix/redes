@@ -1,26 +1,1103 @@
 {
- "_leia": "Imagens do acervo da marca (Drive MIDIA KIT, catálogo 'Imagens criadas com IA'). Escolha pela combinação com o assunto do artigo. Formato: nome (sem .jpg), temas, orientação, layouts que funcionam melhor, foco sugerido e uma nota de recorte. Não repetir a mesma imagem dentro de 7 dias.",
+ "_leia": "Imagens do acervo da marca (Drive MIDIA KIT, catálogo 'Imagens criadas com IA'). Escolha pela combinação com o assunto do artigo. Formato: nome (sem .jpg), temas, orientação, layouts que funcionam melhor, foco sugerido e uma nota de recorte. Não repetir a mesma imagem dentro de 7 dias. Campo pessoas: quem aparece na imagem (lista vazia = sem pessoa). 'mulher-cacheada' e 'homem-barba-oculos' são o mesmo casal que aparece na maior parte das fotos do kit. Regra (Wesley, 23/12/2026): não repetir rosto na mesma semana; o casal entra no máximo em 1 post por lote e não em dias seguidos. Prefira imagens sem pessoa ou com outras pessoas; o gerador avisa quando um rosto se repete no lote. As fotos do kit que só mostram o casal (19, 21 a 28, 30 a 36) ficaram fora do acervo de propósito. Campo camaleao: true quando a imagem mostra o camaleão da marca (inteiro, cauda ou escamas). Regra (23/12/2026): camaleão em no máximo um terço dos posts da semana (14 de 42); o gerador avisa quando passar.",
  "imagens": [
-  {"nome": "01-direcao-de-arte", "temas": ["design", "identidade visual", "criação", "branding"], "orientacao": "horizontal", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.4},
-  {"nome": "02-design-de-interfaces", "temas": ["UX", "UI", "aplicativo", "site", "design"], "orientacao": "vertical", "layouts": ["capa", "frase", "manchete"], "foco": 0.5, "foco_y": 0.35},
-  {"nome": "03-teste-de-aplicativo", "temas": ["aplicativo", "celular", "teste", "usabilidade"], "orientacao": "horizontal", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.4},
-  {"nome": "04-montagem-de-video", "temas": ["vídeo", "redes sociais", "conteúdo", "Reels"], "orientacao": "horizontal", "layouts": ["manchete", "lista"], "foco": 0.5, "foco_y": 0.4},
-  {"nome": "05-ilustracao-digital", "temas": ["ilustração", "criação", "design", "arte"], "orientacao": "vertical", "layouts": ["capa", "frase"], "foco": 0.5, "foco_y": 0.35},
-  {"nome": "06-producao-de-conteudo", "temas": ["conteúdo", "blog", "redação", "marketing de conteúdo", "redes sociais"], "orientacao": "horizontal", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.4},
-  {"nome": "07-reuniao-de-projeto", "temas": ["projeto", "agência", "briefing", "equipe", "freelancer ou agência"], "orientacao": "horizontal", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.4},
-  {"nome": "08-apresentacao-ao-cliente", "temas": ["cliente", "proposta", "orçamento", "estratégia", "consultoria"], "orientacao": "horizontal", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.4},
-  {"nome": "09-conversa-no-mezanino", "temas": ["agência", "bastidores", "institucional", "equipe"], "orientacao": "vertical", "layouts": ["capa", "frase"], "foco": 0.5, "foco_y": 0.35},
-  {"nome": "11-consultoria-em-campo", "temas": ["pequenos negócios", "loja", "empreendedor", "presença digital", "negócio local", "Perfil da Empresa"], "orientacao": "horizontal", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.35},
-  {"nome": "12-sessao-de-planejamento", "temas": ["planejamento", "estratégia", "identidade visual", "projeto", "briefing"], "orientacao": "quadrada", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.45},
-  {"nome": "13-site-responsivo", "temas": ["site", "criação de sites", "landing page", "preço de site", "responsivo"], "orientacao": "horizontal", "layouts": ["numero", "manchete", "lista"], "foco": 0.5, "foco_y": 0.45},
-  {"nome": "14-catalogo-de-e-commerce", "temas": ["loja virtual", "e-commerce", "fotos de produto", "catálogo", "vendas on-line"], "orientacao": "quadrada", "layouts": ["manchete", "numero", "lista"], "foco": 0.55, "foco_y": 0.5},
-  {"nome": "15-busca-e-descoberta", "temas": ["SEO", "Google", "pesquisa", "palavra-chave", "aparecer no Google"], "orientacao": "horizontal", "layouts": ["lista", "manchete", "numero"], "foco": 0.6, "foco_y": 0.45},
-  {"nome": "16-inteligencia-artificial", "temas": ["inteligência artificial", "ChatGPT", "GEO", "IA", "automação"], "orientacao": "horizontal", "layouts": ["manchete", "lista"], "foco": 0.62, "foco_y": 0.4},
-  {"nome": "17-midia-de-performance", "temas": ["tráfego pago", "Google Ads", "Meta Ads", "anúncios", "conversão", "funil"], "orientacao": "vertical", "layouts": ["capa", "manchete", "frase"], "foco": 0.5, "foco_y": 0.3},
-  {"nome": "18-identidade-visual", "temas": ["identidade visual", "logo", "papelaria", "branding", "marca"], "orientacao": "quadrada", "layouts": ["manchete", "lista", "numero"], "foco": 0.5, "foco_y": 0.4},
-  {"nome": "44-arco-de-ambar", "temas": ["fundo", "frase", "opinião", "dica"], "orientacao": "vertical", "layouts": ["frase", "capa"], "foco": 0.5, "foco_y": 0.5, "nota": "fundo claro: em frase e capa o gerador escurece por cima"},
-  {"nome": "48-orbita-azul", "temas": ["fundo", "tecnologia", "frase", "opinião", "hospedagem", "domínio"], "orientacao": "vertical", "layouts": ["frase", "capa"], "foco": 0.5, "foco_y": 0.6},
-  {"nome": "61-nucleo-de-processamento", "temas": ["tecnologia", "hospedagem", "servidor", "desempenho", "velocidade do site", "WordPress"], "orientacao": "quadrada", "layouts": ["manchete", "capa", "numero"], "foco": 0.5, "foco_y": 0.45, "nota": "o camaleão aparece cortado nas bordas: não destacar"},
-  {"nome": "63-arquitetura-de-apps", "temas": ["aplicativo", "UX", "design de interface", "camadas", "desenvolvimento"], "orientacao": "vertical", "layouts": ["capa", "manchete", "frase"], "foco": 0.5, "foco_y": 0.15, "nota": "manter o camaleão inteiro no recorte (foco_y baixo)"}
+  {
+   "nome": "01-direcao-de-arte",
+   "temas": [
+    "design",
+    "identidade visual",
+    "criação",
+    "branding"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.4,
+   "pessoas": [
+    "mulher-trancas-oculos"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "02-design-de-interfaces",
+   "temas": [
+    "UX",
+    "UI",
+    "aplicativo",
+    "site",
+    "design"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "capa",
+    "frase",
+    "manchete"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.35,
+   "pessoas": [
+    "mulher-cacheada"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "03-teste-de-aplicativo",
+   "temas": [
+    "aplicativo",
+    "celular",
+    "teste",
+    "usabilidade"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.4,
+   "pessoas": [
+    "mulher-cacheada",
+    "homem-barba-oculos"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "04-montagem-de-video",
+   "temas": [
+    "vídeo",
+    "redes sociais",
+    "conteúdo",
+    "Reels"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.4,
+   "pessoas": [
+    "homem-barba-oculos"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "05-ilustracao-digital",
+   "temas": [
+    "ilustração",
+    "criação",
+    "design",
+    "arte"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "capa",
+    "frase"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.35,
+   "pessoas": [
+    "mulher-cacheada"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "06-producao-de-conteudo",
+   "temas": [
+    "conteúdo",
+    "blog",
+    "redação",
+    "marketing de conteúdo",
+    "redes sociais"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.4,
+   "pessoas": [
+    "mulher-cacheada"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "07-reuniao-de-projeto",
+   "temas": [
+    "projeto",
+    "agência",
+    "briefing",
+    "equipe",
+    "freelancer ou agência"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.4,
+   "pessoas": [
+    "mulher-cacheada",
+    "homem-barba-oculos",
+    "outras-pessoas"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "08-apresentacao-ao-cliente",
+   "temas": [
+    "cliente",
+    "proposta",
+    "orçamento",
+    "estratégia",
+    "consultoria"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.4,
+   "pessoas": [
+    "mulher-cacheada",
+    "homem-barba-oculos"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "09-conversa-no-mezanino",
+   "temas": [
+    "agência",
+    "bastidores",
+    "institucional",
+    "equipe"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "capa",
+    "frase"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.35,
+   "pessoas": [
+    "mulher-cacheada",
+    "homem-barba-oculos"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "10-recepcao-do-estudio",
+   "temas": [
+    "agência",
+    "institucional",
+    "estrutura",
+    "empresa"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "manchete"
+   ],
+   "foco": 0.6,
+   "foco_y": 0.4,
+   "pessoas": [],
+   "nota": "tem a logo da Agência Colors na parede; não usar em layout que já repete a logo perto",
+   "camaleao": false
+  },
+  {
+   "nome": "11-consultoria-em-campo",
+   "temas": [
+    "pequenos negócios",
+    "loja",
+    "empreendedor",
+    "presença digital",
+    "negócio local",
+    "Perfil da Empresa"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.35,
+   "pessoas": [
+    "mulher-cacheada",
+    "homem-barba-oculos"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "12-sessao-de-planejamento",
+   "temas": [
+    "planejamento",
+    "estratégia",
+    "identidade visual",
+    "projeto",
+    "briefing"
+   ],
+   "orientacao": "quadrada",
+   "layouts": [
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.45,
+   "pessoas": [
+    "mulher-cacheada",
+    "homem-barba-oculos",
+    "mulher-trancas"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "13-site-responsivo",
+   "temas": [
+    "site",
+    "criação de sites",
+    "landing page",
+    "preço de site",
+    "responsivo"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "numero",
+    "manchete",
+    "lista"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.45,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "14-catalogo-de-e-commerce",
+   "temas": [
+    "loja virtual",
+    "e-commerce",
+    "fotos de produto",
+    "catálogo",
+    "vendas on-line"
+   ],
+   "orientacao": "quadrada",
+   "layouts": [
+    "manchete",
+    "numero",
+    "lista"
+   ],
+   "foco": 0.55,
+   "foco_y": 0.5,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "15-busca-e-descoberta",
+   "temas": [
+    "SEO",
+    "Google",
+    "pesquisa",
+    "palavra-chave",
+    "aparecer no Google"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "lista",
+    "manchete",
+    "numero"
+   ],
+   "foco": 0.6,
+   "foco_y": 0.45,
+   "pessoas": [
+    "mulher-cacheada"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "16-inteligencia-artificial",
+   "temas": [
+    "inteligência artificial",
+    "ChatGPT",
+    "GEO",
+    "IA",
+    "automação"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista"
+   ],
+   "foco": 0.62,
+   "foco_y": 0.4,
+   "pessoas": [
+    "mulher-cacheada"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "17-midia-de-performance",
+   "temas": [
+    "tráfego pago",
+    "Google Ads",
+    "Meta Ads",
+    "anúncios",
+    "conversão",
+    "funil"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "capa",
+    "manchete",
+    "frase"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.3,
+   "pessoas": [
+    "mulher-cacheada",
+    "homem-barba-oculos",
+    "outras-pessoas"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "18-identidade-visual",
+   "temas": [
+    "identidade visual",
+    "logo",
+    "papelaria",
+    "branding",
+    "marca"
+   ],
+   "orientacao": "quadrada",
+   "layouts": [
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.4,
+   "pessoas": [
+    "mulher-cacheada"
+   ],
+   "camaleao": false
+  },
+  {
+   "nome": "20-camuflagem-cromatica",
+   "temas": [
+    "adaptação",
+    "marca",
+    "identidade",
+    "acessibilidade",
+    "camaleão"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.7,
+   "foco_y": 0.35,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "37-horizonte-de-grafite",
+   "temas": [
+    "fundo",
+    "tecnologia",
+    "sóbrio"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "frase"
+   ],
+   "foco": 0.75,
+   "foco_y": 0.5,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "38-refracao-solar",
+   "temas": [
+    "fundo claro",
+    "luz",
+    "ideia"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "frase",
+    "capa"
+   ],
+   "foco": 0.8,
+   "foco_y": 0.5,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "39-pele-em-relevo",
+   "temas": [
+    "fundo",
+    "textura",
+    "camaleão"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "frase",
+    "manchete"
+   ],
+   "foco": 0.8,
+   "foco_y": 0.4,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "40-onda-de-tecido",
+   "temas": [
+    "fundo",
+    "movimento",
+    "marca"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "frase",
+    "capa"
+   ],
+   "foco": 0.3,
+   "foco_y": 0.5,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "41-curvas-de-topografia",
+   "temas": [
+    "fundo claro",
+    "papel",
+    "organização"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "frase",
+    "lista"
+   ],
+   "foco": 0.2,
+   "foco_y": 0.5,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "42-fibra-optica",
+   "temas": [
+    "internet",
+    "conexão",
+    "velocidade",
+    "infraestrutura"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "capa",
+    "frase"
+   ],
+   "foco": 0.8,
+   "foco_y": 0.3,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "43-coluna-de-luz",
+   "temas": [
+    "fundo",
+    "porta",
+    "site fora do ar",
+    "mudança"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "manchete",
+    "frase",
+    "capa"
+   ],
+   "foco": 0.6,
+   "foco_y": 0.4,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "44-arco-de-ambar",
+   "temas": [
+    "fundo",
+    "frase",
+    "opinião",
+    "dica"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "frase",
+    "capa"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.5,
+   "nota": "fundo claro: em frase e capa o gerador escurece por cima",
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "45-gradiente-liquido",
+   "temas": [
+    "fundo",
+    "cor",
+    "criatividade"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "frase",
+    "capa"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.6,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "46-malha-de-precisao",
+   "temas": [
+    "tecnologia",
+    "dados",
+    "precisão",
+    "SEO técnico"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "manchete",
+    "lista",
+    "frase"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.75,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "47-sombras-do-estudio",
+   "temas": [
+    "fundo claro",
+    "luz",
+    "arquitetura"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "frase",
+    "capa"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.4,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "48-orbita-azul",
+   "temas": [
+    "fundo",
+    "tecnologia",
+    "frase",
+    "opinião",
+    "hospedagem",
+    "domínio"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "frase",
+    "capa"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.6,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "49-atelie-em-risografia",
+   "temas": [
+    "design",
+    "ilustração",
+    "criação",
+    "camaleão"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista"
+   ],
+   "foco": 0.4,
+   "foco_y": 0.3,
+   "pessoas": [
+    "ilustracao-mulher-cacheada"
+   ],
+   "nota": "ilustração de uma mulher parecida com a do acervo; conta como o mesmo rosto",
+   "camaleao": true
+  },
+  {
+   "nome": "50-camaleao-em-xilogravura",
+   "temas": [
+    "marca",
+    "camaleão",
+    "arte",
+    "identidade"
+   ],
+   "orientacao": "quadrada",
+   "layouts": [
+    "capa",
+    "frase",
+    "manchete"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.4,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "51-cidade-conectada",
+   "temas": [
+    "cidade",
+    "local",
+    "Minas Gerais",
+    "negócio local",
+    "SEO local"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista",
+    "capa"
+   ],
+   "foco": 0.4,
+   "foco_y": 0.4,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "52-mapa-de-ideias",
+   "temas": [
+    "planejamento",
+    "conteúdo",
+    "criação",
+    "ideias"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "frase",
+    "capa",
+    "manchete"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.35,
+   "pessoas": [
+    "maos"
+   ],
+   "camaleao": true
+  },
+  {
+   "nome": "53-dupla-de-produto",
+   "temas": [
+    "parceria",
+    "entrega",
+    "cliente",
+    "produto"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.3,
+   "pessoas": [
+    "ilustracao-casal"
+   ],
+   "nota": "ilustração do mesmo casal do acervo; conta como o casal",
+   "camaleao": true
+  },
+  {
+   "nome": "54-fluxo-criativo",
+   "temas": [
+    "criação",
+    "processo",
+    "transformação",
+    "conteúdo"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "frase",
+    "capa",
+    "lista"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.4,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "55-camaleao-de-massinha",
+   "temas": [
+    "marca",
+    "camaleão",
+    "leve",
+    "dúvida"
+   ],
+   "orientacao": "quadrada",
+   "layouts": [
+    "manchete",
+    "capa",
+    "frase"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.4,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "56-estudio-em-miniatura",
+   "temas": [
+    "equipe",
+    "agência",
+    "projeto",
+    "trabalho em grupo"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista",
+    "capa"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.45,
+   "pessoas": [
+    "ilustracao-varias-pessoas"
+   ],
+   "camaleao": true
+  },
+  {
+   "nome": "57-corrida-do-pixel",
+   "temas": [
+    "velocidade",
+    "performance",
+    "mudança",
+    "algoritmo"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista",
+    "capa"
+   ],
+   "foco": 0.6,
+   "foco_y": 0.45,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "58-oficina-de-interfaces",
+   "temas": [
+    "UX",
+    "UI",
+    "design",
+    "interfaces",
+    "página"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "manchete",
+    "frase",
+    "capa"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.25,
+   "pessoas": [
+    "ilustracao-mulher-cabelo-curto"
+   ],
+   "nota": "personagem 3D, rosto diferente do casal",
+   "camaleao": true
+  },
+  {
+   "nome": "59-entrega-em-dobradura",
+   "temas": [
+    "entrega",
+    "e-commerce",
+    "envio",
+    "processo"
+   ],
+   "orientacao": "quadrada",
+   "layouts": [
+    "capa",
+    "frase",
+    "manchete"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.35,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "60-sala-de-edicao-ilustrada",
+   "temas": [
+    "site",
+    "computador",
+    "estúdio",
+    "vídeo",
+    "criação"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "lista",
+    "manchete",
+    "capa"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.45,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "61-nucleo-de-processamento",
+   "temas": [
+    "tecnologia",
+    "hospedagem",
+    "servidor",
+    "desempenho",
+    "velocidade do site",
+    "WordPress"
+   ],
+   "orientacao": "quadrada",
+   "layouts": [
+    "manchete",
+    "capa",
+    "numero"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.45,
+   "nota": "o camaleão aparece cortado nas bordas: não destacar",
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "62-busca-semantica",
+   "temas": [
+    "busca",
+    "IA",
+    "dados",
+    "SEO"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista"
+   ],
+   "foco": 0.7,
+   "foco_y": 0.6,
+   "pessoas": [],
+   "nota": "tem a logo da Agência Colors no canto superior esquerdo; recortar à direita (foco 0.7 ou mais)",
+   "camaleao": false
+  },
+  {
+   "nome": "63-arquitetura-de-apps",
+   "temas": [
+    "aplicativo",
+    "UX",
+    "design de interface",
+    "camadas",
+    "desenvolvimento"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "capa",
+    "manchete",
+    "frase"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.15,
+   "nota": "manter o camaleão inteiro no recorte (foco_y baixo)",
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "64-sinal-em-transito",
+   "temas": [
+    "internet",
+    "tráfego",
+    "conexão",
+    "internacional"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "manchete",
+    "lista"
+   ],
+   "foco": 0.45,
+   "foco_y": 0.5,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "65-nuvem-modular",
+   "temas": [
+    "hospedagem",
+    "nuvem",
+    "tecnologia",
+    "servidor"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "frase",
+    "capa",
+    "manchete"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.35,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "66-escamas-parametricas",
+   "temas": [
+    "camaleão",
+    "padrões",
+    "algoritmo",
+    "textura"
+   ],
+   "orientacao": "quadrada",
+   "layouts": [
+    "lista",
+    "manchete",
+    "capa"
+   ],
+   "foco": 0.6,
+   "foco_y": 0.5,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "67-orbita-construtiva",
+   "temas": [
+    "estratégia",
+    "crescimento",
+    "design gráfico"
+   ],
+   "orientacao": "quadrada",
+   "layouts": [
+    "capa",
+    "frase",
+    "manchete"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.5,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "68-cartaz-em-camadas",
+   "temas": [
+    "marketing",
+    "camadas",
+    "conceitos",
+    "marca"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "capa",
+    "frase"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.5,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "69-ritmo-modular",
+   "temas": [
+    "design gráfico",
+    "ritmo",
+    "organização"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista",
+    "frase"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.5,
+   "pessoas": [],
+   "camaleao": false
+  },
+  {
+   "nome": "70-prisma-de-impressao",
+   "temas": [
+    "resultado",
+    "marca",
+    "impressão",
+    "camaleão"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "frase",
+    "capa"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.5,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "71-olho-cromatico",
+   "temas": [
+    "UX",
+    "olhar",
+    "atenção",
+    "marca",
+    "camaleão"
+   ],
+   "orientacao": "quadrada",
+   "layouts": [
+    "capa",
+    "frase",
+    "manchete"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.4,
+   "pessoas": [],
+   "camaleao": true
+  },
+  {
+   "nome": "72-sistema-elastico",
+   "temas": [
+    "crescimento",
+    "flexibilidade",
+    "escala"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "capa",
+    "lista"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.5,
+   "pessoas": [],
+   "camaleao": false
+  }
  ]
 }
