@@ -1,5 +1,5 @@
 {
- "_leia": "Imagens do acervo da marca (Drive MIDIA KIT, catálogo 'Imagens criadas com IA'). Escolha pela combinação com o assunto do artigo. Formato: nome (sem .jpg), temas, orientação, layouts que funcionam melhor, foco sugerido e uma nota de recorte. Não repetir a mesma imagem dentro de 7 dias. Campo pessoas: quem aparece na imagem (lista vazia = sem pessoa). 'mulher-cacheada' e 'homem-barba-oculos' são o mesmo casal que aparece na maior parte das fotos do kit. Regra (Wesley, 23/12/2026): não repetir rosto na mesma semana; o casal entra no máximo em 1 post por lote e não em dias seguidos. Prefira imagens sem pessoa ou com outras pessoas; o gerador avisa quando um rosto se repete no lote. As fotos do kit que só mostram o casal (19, 21 a 28, 30 a 36) ficaram fora do acervo de propósito. Campo camaleao: true quando a imagem mostra o camaleão da marca (inteiro, cauda ou escamas). Regra (23/12/2026): camaleão em no máximo um terço dos posts da semana (14 de 42); o gerador avisa quando passar.",
+ "_leia": "Imagens do acervo da marca (Drive MIDIA KIT, catálogo 'Imagens criadas com IA'). Escolha pela combinação com o assunto do artigo. Formato: nome (sem .jpg), temas, orientação, layouts que funcionam melhor, foco sugerido e uma nota de recorte. Não repetir a mesma imagem dentro de 7 dias. Campo pessoas: quem aparece na imagem (lista vazia = sem pessoa). 'mulher-cacheada' e 'homem-barba-oculos' são o mesmo casal que aparece na maior parte das fotos do kit. Regra (Wesley, 23/12/2026): não repetir rosto na mesma semana; o casal entra no máximo em 1 post por lote e não em dias seguidos. Prefira imagens sem pessoa ou com outras pessoas; o gerador avisa quando um rosto se repete no lote. As fotos do kit que só mostram o casal (19, 21 a 28, 30 a 36) ficaram fora do acervo de propósito. Campo camaleao: true quando a imagem mostra o camaleão da marca (inteiro, cauda ou escamas). Regra (23/12/2026): camaleão em no máximo um terço dos posts da semana (14 de 42); o gerador avisa quando passar. Fotos 73 a 77 (geradas no Canva em 23/12/2026) trazem pessoas novas, uma por foto (a 76 tem uma equipe de quatro): use-as quando o tema pedir gente, cada rosto no máximo uma vez por semana.",
  "imagens": [
   {
    "nome": "01-direcao-de-arte",
@@ -1098,6 +1098,129 @@
    "foco_y": 0.5,
    "pessoas": [],
    "camaleao": false
+  },
+  {
+   "nome": "73-dona-de-padaria-no-celular",
+   "temas": [
+    "pequenos negócios",
+    "comércio local",
+    "vendas",
+    "whatsapp",
+    "celular",
+    "atendimento",
+    "loja virtual"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "lista"
+   ],
+   "foco": 0.69,
+   "foco_y": 0.3,
+   "pessoas": [
+    "canva-dona-padaria"
+   ],
+   "camaleao": false,
+   "nota": "foto gerada no Canva em 23/12/2026, pessoa que não é do kit; no manchete com caixa de número a caixa cobre o rosto"
+  },
+  {
+   "nome": "74-programador-no-home-office",
+   "temas": [
+    "desenvolvimento",
+    "programação",
+    "apps",
+    "sites",
+    "home office",
+    "tecnologia"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "capa",
+    "manchete",
+    "frase"
+   ],
+   "foco": 0.45,
+   "foco_y": 0.37,
+   "pessoas": [
+    "canva-programador-trancas-curtas"
+   ],
+   "camaleao": false,
+   "nota": "foto gerada no Canva em 23/12/2026, pessoa que não é do kit"
+  },
+  {
+   "nome": "75-designer-de-interfaces",
+   "temas": [
+    "design",
+    "ux",
+    "ui",
+    "identidade visual",
+    "criação",
+    "sites",
+    "apps"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.69,
+   "foco_y": 0.3,
+   "pessoas": [
+    "canva-designer-cabelo-chanel"
+   ],
+   "camaleao": false,
+   "nota": "foto gerada no Canva em 23/12/2026, pessoa que não é do kit"
+  },
+  {
+   "nome": "76-equipe-em-reuniao",
+   "temas": [
+    "equipe",
+    "reunião",
+    "planejamento",
+    "estratégia",
+    "gestão",
+    "marketing",
+    "consultoria"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "lista"
+   ],
+   "foco": 0.5,
+   "foco_y": 0.35,
+   "pessoas": [
+    "canva-equipe-homem-negro",
+    "canva-equipe-mulher-grisalha",
+    "canva-equipe-mulher-negra",
+    "canva-equipe-homem-asiatico"
+   ],
+   "camaleao": false,
+   "nota": "foto gerada no Canva em 23/12/2026, pessoa que não é do kit; recorte vertical corta a equipe, usar só em lista"
+  },
+  {
+   "nome": "77-dono-de-oficina-com-tablet",
+   "temas": [
+    "pequenos negócios",
+    "serviços",
+    "gestão",
+    "automação",
+    "sistemas",
+    "apps"
+   ],
+   "orientacao": "vertical",
+   "layouts": [
+    "capa",
+    "manchete",
+    "frase"
+   ],
+   "foco": 0.53,
+   "foco_y": 0.3,
+   "pessoas": [
+    "canva-dono-oficina"
+   ],
+   "camaleao": false,
+   "nota": "foto gerada no Canva em 23/12/2026, pessoa que não é do kit"
   }
  ]
 }
