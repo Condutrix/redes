@@ -483,8 +483,8 @@ def previa_banco(e):
         d.line([(x, h), (x + h, 0)], fill="#7D8290", width=26)
     cx, cy, r = e["rosto"][0] * w, e["rosto"][1] * h, 0.15 * h
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill="#FF5A1F")
-    d.text((cx, cy), "ROSTO", font=ImageFont.load_default(76), fill="white", anchor="mm")
-    d.text((cx, cy + r + 60), f"PRÉVIA, FOTO {e['nome'][:2]}", font=ImageFont.load_default(76), fill="white", anchor="mm")
+    d.text((cx, cy), "ROSTO", font=fonte("texto", 38, 700), fill="white", anchor="mm")
+    d.text((cx, cy + r + 60), f"PRÉVIA, FOTO {e['nome'][:2]}", font=fonte("texto", 38, 700), fill="white", anchor="mm")
     return im
 
 
