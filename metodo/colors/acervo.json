@@ -1,5 +1,5 @@
 {
- "_leia": "Imagens do acervo da marca (Drive MIDIA KIT, catálogo 'Imagens criadas com IA'). Escolha pela combinação com o assunto do artigo. Formato: nome (sem .jpg), temas, orientação, layouts que funcionam melhor, foco sugerido e uma nota de recorte. Não repetir a mesma imagem dentro de 7 dias. Campo pessoas: quem aparece na imagem (lista vazia = sem pessoa). 'mulher-cacheada' e 'homem-barba-oculos' são o mesmo casal que aparece na maior parte das fotos do kit. Regra (Wesley, 23/12/2026): não repetir rosto na mesma semana; o casal entra no máximo em 1 post por lote e não em dias seguidos. Prefira imagens sem pessoa ou com outras pessoas; o gerador avisa quando um rosto se repete no lote. As fotos do kit que só mostram o casal (19, 21 a 28, 30 a 36) ficaram fora do acervo de propósito. Campo camaleao: true quando a imagem mostra o camaleão da marca (inteiro, cauda ou escamas). Regra (23/12/2026): camaleão em no máximo um terço dos posts da semana (14 de 42); o gerador avisa quando passar. Fotos 73 a 77 (geradas no Canva em 23/12/2026) trazem pessoas novas, uma por foto (a 76 tem uma equipe de quatro): use-as quando o tema pedir gente, cada rosto no máximo uma vez por semana.",
+ "_leia": "Imagens do acervo da marca (Drive MIDIA KIT, catálogo 'Imagens criadas com IA'). Escolha pela combinação com o assunto do artigo. Formato: nome (sem .jpg), temas, orientação, layouts que funcionam melhor, foco sugerido e uma nota de recorte. Não repetir a mesma imagem dentro de 7 dias. Campo pessoas: quem aparece na imagem (lista vazia = sem pessoa). 'mulher-cacheada' e 'homem-barba-oculos' são o mesmo casal que aparece na maior parte das fotos do kit. Regra (Wesley, 23/12/2026): não repetir rosto na mesma semana; o casal entra no máximo em 1 post por lote e não em dias seguidos. Prefira imagens sem pessoa ou com outras pessoas; o gerador avisa quando um rosto se repete no lote. As fotos do kit que só mostram o casal (19, 21 a 28, 30 a 36) ficaram fora do acervo de propósito. Campo camaleao: true quando a imagem mostra o camaleão da marca (inteiro, cauda ou escamas). Regra (23/12/2026): camaleão em no máximo um terço dos posts da semana (14 de 42); o gerador avisa quando passar. Fotos 73 a 77 (geradas no Canva em 23/12/2026) trazem pessoas novas, uma por foto (a 76 tem uma equipe de quatro): use-as quando o tema pedir gente, cada rosto no máximo uma vez por semana. Fotos 78 a 93 (banco Magnific, antigo Freepik, conta premium do Wesley, 23/12/2026): fotos reais de 16 pessoas diferentes, com banco: true. Elas NÃO ficam neste repositório, porque ele é público e a licença não deixa oferecer a foto solta para baixar; ficam na pasta do projeto do Claude (agencia-colors-posts/fotos-banco). Escolha e use normalmente no campo foto. Sem essa pasta, o gerador desenha uma prévia cinza com um círculo laranja onde fica o rosto: serve para conferir texto e recorte, e a sessão que hospeda as artes gera de novo com a foto real. Respeite os layouts de cada ficha: nos que ficaram de fora, o texto ou uma caixa cobre o rosto.",
  "imagens": [
   {
    "nome": "01-direcao-de-arte",
@@ -1221,6 +1221,545 @@
    ],
    "camaleao": false,
    "nota": "foto gerada no Canva em 23/12/2026, pessoa que não é do kit"
+  },
+  {
+   "nome": "78-barbeiro-ao-telefone",
+   "temas": [
+    "barbearia",
+    "pequenos negócios",
+    "negócio local",
+    "agendamento",
+    "atendimento",
+    "Perfil da Empresa",
+    "aparecer no Google"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.8,
+   "foco_y": 0.3,
+   "pessoas": [
+    "banco-barbeiro-barba-grisalha"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 40125282, baixada em 23/12/2026; pessoa que não é do kit; no manchete a caixa de número cobre o rosto",
+   "tamanho": [
+    2097,
+    1400
+   ],
+   "rosto": [
+    0.64,
+    0.31
+   ],
+   "banco": true
+  },
+  {
+   "nome": "79-atendente-com-headset",
+   "temas": [
+    "atendimento",
+    "suporte",
+    "CRM",
+    "chatbot",
+    "vendas",
+    "WhatsApp"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa"
+   ],
+   "foco": 0.97,
+   "foco_y": 0.3,
+   "pessoas": [
+    "banco-atendente-rabo-de-cavalo"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 40001691, baixada em 23/12/2026; pessoa que não é do kit; usar só em capa: em lista, numero e manchete o selo do alto ou a caixa de número encostam no rosto",
+   "tamanho": [
+    2099,
+    1400
+   ],
+   "rosto": [
+    0.73,
+    0.21
+   ],
+   "banco": true
+  },
+  {
+   "nome": "80-vendedor-de-e-commerce",
+   "temas": [
+    "loja virtual",
+    "e-commerce",
+    "vendas on-line",
+    "logística",
+    "marketplace",
+    "pequenos negócios"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.71,
+   "foco_y": 0.2,
+   "pessoas": [
+    "banco-vendedor-60-oculos"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 50035215, baixada em 23/12/2026; pessoa que não é do kit",
+   "tamanho": [
+    2100,
+    1400
+   ],
+   "rosto": [
+    0.59,
+    0.25
+   ],
+   "banco": true
+  },
+  {
+   "nome": "81-dono-de-mercearia",
+   "temas": [
+    "comércio local",
+    "loja",
+    "varejo",
+    "pequenos negócios",
+    "presença digital",
+    "Perfil da Empresa"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.63,
+   "foco_y": 0.2,
+   "pessoas": [
+    "banco-dono-mercearia-cabelo-branco"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 381876706, baixada em 23/12/2026; pessoa que não é do kit",
+   "tamanho": [
+    2100,
+    1400
+   ],
+   "rosto": [
+    0.51,
+    0.28
+   ],
+   "banco": true
+  },
+  {
+   "nome": "82-dentista-no-celular",
+   "temas": [
+    "clínica",
+    "saúde",
+    "site para dentista",
+    "agendamento",
+    "celular",
+    "atendimento",
+    "WhatsApp"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.39,
+   "foco_y": 0.1,
+   "pessoas": [
+    "banco-dentista-oculos"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 86135413, baixada em 23/12/2026; pessoa que não é do kit",
+   "tamanho": [
+    2100,
+    1400
+   ],
+   "rosto": [
+    0.42,
+    0.2
+   ],
+   "banco": true
+  },
+  {
+   "nome": "83-florista-anotando-pedido",
+   "temas": [
+    "floricultura",
+    "pequenos negócios",
+    "vendas",
+    "pedidos",
+    "atendimento",
+    "negócio local"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.84,
+   "foco_y": 0.2,
+   "pessoas": [
+    "banco-florista-coque"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 4040961, baixada em 23/12/2026; pessoa que não é do kit; no manchete a caixa de número cobre o rosto",
+   "tamanho": [
+    2100,
+    1400
+   ],
+   "rosto": [
+    0.65,
+    0.35
+   ],
+   "banco": true
+  },
+  {
+   "nome": "84-empreendedor-em-cadeira-de-rodas",
+   "temas": [
+    "acessibilidade",
+    "home office",
+    "celular",
+    "aplicativo",
+    "freelancer",
+    "empreendedor"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.39,
+   "foco_y": 0.2,
+   "pessoas": [
+    "banco-empreendedor-cadeira-de-rodas"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 25751052, baixada em 23/12/2026; pessoa que não é do kit",
+   "tamanho": [
+    2100,
+    1400
+   ],
+   "rosto": [
+    0.44,
+    0.25
+   ],
+   "banco": true
+  },
+  {
+   "nome": "85-dona-de-loja-de-roupas",
+   "temas": [
+    "moda",
+    "loja virtual",
+    "e-commerce",
+    "blog",
+    "gestão",
+    "pequenos negócios"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.37,
+   "foco_y": 0.1,
+   "pessoas": [
+    "banco-dona-loja-cabelo-curto-loiro"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 6653210, baixada em 23/12/2026; pessoa que não é do kit",
+   "tamanho": [
+    2098,
+    1400
+   ],
+   "rosto": [
+    0.42,
+    0.2
+   ],
+   "banco": true
+  },
+  {
+   "nome": "86-artesa-no-atelie",
+   "temas": [
+    "criação",
+    "design",
+    "empreendedor",
+    "marca",
+    "conteúdo",
+    "redes sociais"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.39,
+   "foco_y": 0,
+   "pessoas": [
+    "banco-artesa-lenco-vermelho"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 22549460, baixada em 23/12/2026; pessoa que não é do kit",
+   "tamanho": [
+    2100,
+    1400
+   ],
+   "rosto": [
+    0.44,
+    0.25
+   ],
+   "banco": true
+  },
+  {
+   "nome": "87-marceneiro-com-tablet",
+   "temas": [
+    "serviços",
+    "indústria",
+    "orçamento",
+    "sistemas",
+    "aplicativo",
+    "pequenos negócios"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.61,
+   "foco_y": 0.45,
+   "pessoas": [
+    "banco-marceneiro"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 11137196, baixada em 23/12/2026; pessoa que não é do kit; no manchete a caixa de número cobre o rosto",
+   "tamanho": [
+    2098,
+    1400
+   ],
+   "rosto": [
+    0.54,
+    0.42
+   ],
+   "banco": true
+  },
+  {
+   "nome": "88-ceramista-no-celular",
+   "temas": [
+    "artesanato",
+    "loja virtual",
+    "redes sociais",
+    "Instagram",
+    "fotos de produto",
+    "pequenos negócios"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.59,
+   "foco_y": 0.1,
+   "pessoas": [
+    "banco-ceramista"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 270884409, baixada em 23/12/2026; pessoa que não é do kit",
+   "tamanho": [
+    2100,
+    1400
+   ],
+   "rosto": [
+    0.53,
+    0.2
+   ],
+   "banco": true
+  },
+  {
+   "nome": "89-recepcionista-de-spa",
+   "temas": [
+    "estética",
+    "beleza",
+    "agendamento",
+    "atendimento",
+    "aplicativo",
+    "WhatsApp"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.38,
+   "foco_y": 0.1,
+   "pessoas": [
+    "banco-recepcionista-spa"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 433915877, baixada em 23/12/2026; pessoa que não é do kit",
+   "tamanho": [
+    2655,
+    1400
+   ],
+   "rosto": [
+    0.42,
+    0.21
+   ],
+   "banco": true
+  },
+  {
+   "nome": "90-engenheiro-na-obra",
+   "temas": [
+    "construção",
+    "engenharia",
+    "sistemas",
+    "aplicativo sob medida",
+    "automação",
+    "serviços"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.43,
+   "foco_y": 0,
+   "pessoas": [
+    "banco-engenheiro-capacete"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 433324695, baixada em 23/12/2026; pessoa que não é do kit; no manchete a caixa de número cobre o rosto",
+   "tamanho": [
+    2655,
+    1400
+   ],
+   "rosto": [
+    0.47,
+    0.31
+   ],
+   "banco": true
+  },
+  {
+   "nome": "91-programadora-no-notebook",
+   "temas": [
+    "desenvolvimento",
+    "programação",
+    "aplicativo",
+    "sistemas",
+    "sites",
+    "tecnologia",
+    "inteligência artificial"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.82,
+   "foco_y": 0.2,
+   "pessoas": [
+    "banco-programadora-tranca"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 412168491, baixada em 23/12/2026; pessoa que não é do kit; no manchete a caixa de número cobre o rosto",
+   "tamanho": [
+    2100,
+    1400
+   ],
+   "rosto": [
+    0.64,
+    0.27
+   ],
+   "banco": true
+  },
+  {
+   "nome": "92-criador-de-conteudo",
+   "temas": [
+    "vídeo",
+    "conteúdo",
+    "redes sociais",
+    "Reels",
+    "influenciador",
+    "marketing"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "manchete",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.41,
+   "foco_y": 0.1,
+   "pessoas": [
+    "banco-criador-de-conteudo"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 311153855, baixada em 23/12/2026; pessoa que não é do kit",
+   "tamanho": [
+    2654,
+    1400
+   ],
+   "rosto": [
+    0.42,
+    0.26
+   ],
+   "banco": true
+  },
+  {
+   "nome": "93-consultora-com-graficos",
+   "temas": [
+    "marketing",
+    "estratégia",
+    "métricas",
+    "relatórios",
+    "tráfego pago",
+    "consultoria",
+    "planejamento"
+   ],
+   "orientacao": "horizontal",
+   "layouts": [
+    "capa",
+    "lista",
+    "numero"
+   ],
+   "foco": 0.67,
+   "foco_y": 0.2,
+   "pessoas": [
+    "banco-consultora-ruiva"
+   ],
+   "camaleao": false,
+   "nota": "foto real do banco Magnific (antigo Freepik), item 49681046, baixada em 23/12/2026; pessoa que não é do kit; no manchete a caixa de número cobre o rosto",
+   "tamanho": [
+    2100,
+    1400
+   ],
+   "rosto": [
+    0.57,
+    0.22
+   ],
+   "banco": true
   }
  ]
 }

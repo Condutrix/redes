@@ -57,3 +57,13 @@ O kit tem um casal (mulher de cabelo cacheado e homem de barba e óculos) que ap
 Camaleão: o campo `camaleao` do acervo.json marca as imagens em que o camaleão da marca aparece (inteiro, cauda ou escamas). Ele entra em no máximo um terço dos posts da semana (14 de 42), e o gerador avisa quando passar. Para variar, alterne imagens com camaleão, sem pessoa (fundos, arte tech, design gráfico) e com pessoas diferentes.
 
 Pessoas novas (23/12/2026): as fotos 73 a 77 foram geradas no Canva com pessoas que não são do kit (dona de padaria, programador, designer, equipe de quatro em reunião e dono de oficina). Meta da semana: cerca de metade dos posts com pessoas, cada rosto no máximo uma vez, e o casal do kit no máximo uma vez. Quando faltar gente nova, use imagem sem pessoa em vez de repetir rosto.
+
+## Fotos de banco (78 a 93, 23/12/2026)
+
+São 16 fotos reais do banco Magnific (antigo Freepik), da conta premium do Wesley, cada uma com uma pessoa diferente: barbeiro, atendente, vendedor de e-commerce, dono de mercearia, dentista, florista, empreendedor em cadeira de rodas, dona de loja de roupas, artesã, marceneiro, ceramista, recepcionista de spa, engenheiro, programadora, criador de conteúdo e consultora. Com as 73 a 77, são 21 fotos de gente que não é do kit.
+
+- **Onde ficam:** fora deste repositório, na pasta do projeto do Claude (`/mnt/project-files/agencia-colors-posts/fotos-banco/`). O repositório é público, e a licença do banco permite usar a foto dentro da arte pronta, mas não deixar a foto solta para outros baixarem. Nunca faça commit dessas fotos aqui. A arte pronta pode.
+- **Como usar:** igual às outras, pelo campo `foto`. O gerador procura primeiro em `acervo/` e depois nessa pasta (ou na que estiver em `COLORS_FOTOS_BANCO`).
+- **Sem a pasta (rotina de sexta):** a arte sai com uma prévia cinza e um círculo laranja onde fica o rosto, e o gerador escreve `PRÉVIA, NÃO PUBLICAR`. Isso é esperado: confira texto, corte e se nada cobre o círculo, mantenha a escolha e siga. A sessão que hospeda as artes gera de novo com a foto real.
+- **Quem hospeda:** nunca hospede arte marcada como prévia.
+- **Layouts:** use só os da ficha. Nos outros, a caixa de número, o selo ou o texto cobre o rosto.

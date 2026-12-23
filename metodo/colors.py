@@ -448,6 +448,8 @@ from PIL import ImageEnhance
 GRAFITE_FUNDO = "#15171C"
 CREME = "#F7F3EE"
 ACERVO = os.path.join(BASE, "acervo")
+# fotos de banco licenciado: ficam fora do repositório público (ver LEIA-ME, "Fotos de banco")
+FOTOS_BANCO = os.environ.get("COLORS_FOTOS_BANCO", "/mnt/project-files/agencia-colors-posts/fotos-banco")
 
 
 def caminho_foto(nome):
@@ -455,9 +457,35 @@ def caminho_foto(nome):
         return nome
     n = nome[:-4] if nome.endswith(".jpg") else nome
     p = os.path.join(ACERVO, n + ".jpg")
-    if not os.path.exists(p):
-        raise SystemExit(f"foto do acervo não encontrada: {nome} (veja metodo/colors/acervo.json)")
-    return p
+    if os.path.exists(p):
+        return p
+    b = os.path.join(FOTOS_BANCO, n + ".jpg")
+    if os.path.exists(b):
+        return b
+    raise SystemExit(f"foto do acervo não encontrada: {nome} (veja metodo/colors/acervo.json)")
+
+
+def ficha_banco(nome):
+    """Ficha do acervo.json quando a foto é de banco licenciado e não está nesta máquina."""
+    n = nome[:-4] if nome.endswith(".jpg") else nome
+    if os.path.exists(os.path.join(ACERVO, n + ".jpg")) or os.path.exists(os.path.join(FOTOS_BANCO, n + ".jpg")):
+        return None
+    with open(os.path.join(BASE, "acervo.json"), encoding="utf-8") as f:
+        return next((e for e in json.load(f)["imagens"] if e["nome"] == n and e.get("banco")), None)
+
+
+def previa_banco(e):
+    """Prévia neutra no lugar da foto de banco: o círculo marca onde fica o rosto."""
+    w, h = e["tamanho"]
+    im = Image.new("RGB", (w, h), "#8A8F9C")
+    d = ImageDraw.Draw(im)
+    for x in range(-h, w, 120):
+        d.line([(x, h), (x + h, 0)], fill="#7D8290", width=26)
+    cx, cy, r = e["rosto"][0] * w, e["rosto"][1] * h, 0.15 * h
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill="#FF5A1F")
+    d.text((cx, cy), "ROSTO", font=ImageFont.load_default(76), fill="white", anchor="mm")
+    d.text((cx, cy + r + 60), f"PRÉVIA, FOTO {e['nome'][:2]}", font=ImageFont.load_default(76), fill="white", anchor="mm")
+    return im
 
 
 def tratar(im):
@@ -469,7 +497,8 @@ def tratar(im):
 
 
 def foto(img, nome, box, foco=0.5, foco_y=0.4, raio=0):
-    im = tratar(Image.open(caminho_foto(nome)).convert("RGB"))
+    ficha = ficha_banco(nome)
+    im = previa_banco(ficha) if ficha else tratar(Image.open(caminho_foto(nome)).convert("RGB"))
     x0, y0, x1, y1 = box
     bw, bh = round((x1 - x0) * S), round((y1 - y0) * S)
     esc = max(bw / im.width, bh / im.height)
@@ -869,7 +898,8 @@ def main():
     for p in posts:
         caminho = os.path.join(sys.argv[2], p["arquivo"])
         arte(p, caminho)
-        print(caminho)
+        previa = ficha_banco(p.get("foto", ""))
+        print(caminho + ("  PRÉVIA, NÃO PUBLICAR: gere de novo onde a pasta fotos-banco existe" if previa else ""))
 
 
 if __name__ == "__main__":
