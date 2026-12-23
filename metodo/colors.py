@@ -820,7 +820,8 @@ SEM_ROSTO = {"maos", "outras-pessoas"}
 
 def avisar_rostos(posts):
     """Avisa quando um rosto do acervo se repete no lote (regra do Wesley, 23/12/2026):
-    não repetir rosto na mesma semana, e o casal do kit entra no máximo em 1 post."""
+    não repetir rosto na mesma semana, o casal do kit entra no máximo em 1 post
+    e o camaleão aparece em no máximo um terço dos posts."""
     try:
         acervo = json.load(open(os.path.join(BASE, "acervo.json"), encoding="utf-8"))["imagens"]
     except (OSError, KeyError, ValueError):
@@ -844,6 +845,11 @@ def avisar_rostos(posts):
             rostos[q] = p["arquivo"]
     if len(casal) > 1:
         print(f"aviso: o casal do acervo aparece em {len(casal)} posts do lote (máximo 1): {', '.join(casal)}")
+    cam = [p["arquivo"] for p in posts
+           if any(e["nome"] == (p.get("foto", "")[:-4] if p.get("foto", "").endswith(".jpg") else p.get("foto", "")) and e.get("camaleao")
+                  for e in acervo)]
+    if len(cam) * 3 > len(posts):
+        print(f"aviso: o camaleão aparece em {len(cam)} de {len(posts)} posts do lote (máximo um terço)")
 
 
 def main():

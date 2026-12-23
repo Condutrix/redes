@@ -1,5 +1,5 @@
 {
- "_leia": "Imagens do acervo da marca (Drive MIDIA KIT, catálogo 'Imagens criadas com IA'). Escolha pela combinação com o assunto do artigo. Formato: nome (sem .jpg), temas, orientação, layouts que funcionam melhor, foco sugerido e uma nota de recorte. Não repetir a mesma imagem dentro de 7 dias. Campo pessoas: quem aparece na imagem (lista vazia = sem pessoa). 'mulher-cacheada' e 'homem-barba-oculos' são o mesmo casal que aparece na maior parte das fotos do kit. Regra (Wesley, 23/12/2026): não repetir rosto na mesma semana; o casal entra no máximo em 1 post por lote e não em dias seguidos. Prefira imagens sem pessoa ou com outras pessoas; o gerador avisa quando um rosto se repete no lote. As fotos do kit que só mostram o casal (19, 21 a 28, 30 a 36) ficaram fora do acervo de propósito.",
+ "_leia": "Imagens do acervo da marca (Drive MIDIA KIT, catálogo 'Imagens criadas com IA'). Escolha pela combinação com o assunto do artigo. Formato: nome (sem .jpg), temas, orientação, layouts que funcionam melhor, foco sugerido e uma nota de recorte. Não repetir a mesma imagem dentro de 7 dias. Campo pessoas: quem aparece na imagem (lista vazia = sem pessoa). 'mulher-cacheada' e 'homem-barba-oculos' são o mesmo casal que aparece na maior parte das fotos do kit. Regra (Wesley, 23/12/2026): não repetir rosto na mesma semana; o casal entra no máximo em 1 post por lote e não em dias seguidos. Prefira imagens sem pessoa ou com outras pessoas; o gerador avisa quando um rosto se repete no lote. As fotos do kit que só mostram o casal (19, 21 a 28, 30 a 36) ficaram fora do acervo de propósito. Campo camaleao: true quando a imagem mostra o camaleão da marca (inteiro, cauda ou escamas). Regra (23/12/2026): camaleão em no máximo um terço dos posts da semana (14 de 42); o gerador avisa quando passar.",
  "imagens": [
   {
    "nome": "01-direcao-de-arte",
@@ -19,7 +19,8 @@
    "foco_y": 0.4,
    "pessoas": [
     "mulher-trancas-oculos"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "02-design-de-interfaces",
@@ -40,7 +41,8 @@
    "foco_y": 0.35,
    "pessoas": [
     "mulher-cacheada"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "03-teste-de-aplicativo",
@@ -61,7 +63,8 @@
    "pessoas": [
     "mulher-cacheada",
     "homem-barba-oculos"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "04-montagem-de-video",
@@ -80,7 +83,8 @@
    "foco_y": 0.4,
    "pessoas": [
     "homem-barba-oculos"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "05-ilustracao-digital",
@@ -99,7 +103,8 @@
    "foco_y": 0.35,
    "pessoas": [
     "mulher-cacheada"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "06-producao-de-conteudo",
@@ -120,7 +125,8 @@
    "foco_y": 0.4,
    "pessoas": [
     "mulher-cacheada"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "07-reuniao-de-projeto",
@@ -143,7 +149,8 @@
     "mulher-cacheada",
     "homem-barba-oculos",
     "outras-pessoas"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "08-apresentacao-ao-cliente",
@@ -165,7 +172,8 @@
    "pessoas": [
     "mulher-cacheada",
     "homem-barba-oculos"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "09-conversa-no-mezanino",
@@ -185,7 +193,8 @@
    "pessoas": [
     "mulher-cacheada",
     "homem-barba-oculos"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "10-recepcao-do-estudio",
@@ -203,7 +212,8 @@
    "foco": 0.6,
    "foco_y": 0.4,
    "pessoas": [],
-   "nota": "tem a logo da Agência Colors na parede; não usar em layout que já repete a logo perto"
+   "nota": "tem a logo da Agência Colors na parede; não usar em layout que já repete a logo perto",
+   "camaleao": false
   },
   {
    "nome": "11-consultoria-em-campo",
@@ -226,7 +236,8 @@
    "pessoas": [
     "mulher-cacheada",
     "homem-barba-oculos"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "12-sessao-de-planejamento",
@@ -249,7 +260,8 @@
     "mulher-cacheada",
     "homem-barba-oculos",
     "mulher-trancas"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "13-site-responsivo",
@@ -268,7 +280,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.45,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "14-catalogo-de-e-commerce",
@@ -287,7 +300,8 @@
    ],
    "foco": 0.55,
    "foco_y": 0.5,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "15-busca-e-descoberta",
@@ -308,7 +322,8 @@
    "foco_y": 0.45,
    "pessoas": [
     "mulher-cacheada"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "16-inteligencia-artificial",
@@ -328,7 +343,8 @@
    "foco_y": 0.4,
    "pessoas": [
     "mulher-cacheada"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "17-midia-de-performance",
@@ -352,7 +368,8 @@
     "mulher-cacheada",
     "homem-barba-oculos",
     "outras-pessoas"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "18-identidade-visual",
@@ -373,7 +390,8 @@
    "foco_y": 0.4,
    "pessoas": [
     "mulher-cacheada"
-   ]
+   ],
+   "camaleao": false
   },
   {
    "nome": "20-camuflagem-cromatica",
@@ -392,7 +410,8 @@
    ],
    "foco": 0.7,
    "foco_y": 0.35,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "37-horizonte-de-grafite",
@@ -408,7 +427,8 @@
    ],
    "foco": 0.75,
    "foco_y": 0.5,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "38-refracao-solar",
@@ -424,7 +444,8 @@
    ],
    "foco": 0.8,
    "foco_y": 0.5,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "39-pele-em-relevo",
@@ -440,7 +461,8 @@
    ],
    "foco": 0.8,
    "foco_y": 0.4,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "40-onda-de-tecido",
@@ -456,7 +478,8 @@
    ],
    "foco": 0.3,
    "foco_y": 0.5,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "41-curvas-de-topografia",
@@ -472,7 +495,8 @@
    ],
    "foco": 0.2,
    "foco_y": 0.5,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "42-fibra-optica",
@@ -490,7 +514,8 @@
    ],
    "foco": 0.8,
    "foco_y": 0.3,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "43-coluna-de-luz",
@@ -508,7 +533,8 @@
    ],
    "foco": 0.6,
    "foco_y": 0.4,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "44-arco-de-ambar",
@@ -526,7 +552,8 @@
    "foco": 0.5,
    "foco_y": 0.5,
    "nota": "fundo claro: em frase e capa o gerador escurece por cima",
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "45-gradiente-liquido",
@@ -542,7 +569,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.6,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "46-malha-de-precisao",
@@ -560,7 +588,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.75,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "47-sombras-do-estudio",
@@ -576,7 +605,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.4,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "48-orbita-azul",
@@ -595,7 +625,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.6,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "49-atelie-em-risografia",
@@ -615,7 +646,8 @@
    "pessoas": [
     "ilustracao-mulher-cacheada"
    ],
-   "nota": "ilustração de uma mulher parecida com a do acervo; conta como o mesmo rosto"
+   "nota": "ilustração de uma mulher parecida com a do acervo; conta como o mesmo rosto",
+   "camaleao": true
   },
   {
    "nome": "50-camaleao-em-xilogravura",
@@ -633,7 +665,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.4,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "51-cidade-conectada",
@@ -652,7 +685,8 @@
    ],
    "foco": 0.4,
    "foco_y": 0.4,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "52-mapa-de-ideias",
@@ -672,7 +706,8 @@
    "foco_y": 0.35,
    "pessoas": [
     "maos"
-   ]
+   ],
+   "camaleao": true
   },
   {
    "nome": "53-dupla-de-produto",
@@ -692,7 +727,8 @@
    "pessoas": [
     "ilustracao-casal"
    ],
-   "nota": "ilustração do mesmo casal do acervo; conta como o casal"
+   "nota": "ilustração do mesmo casal do acervo; conta como o casal",
+   "camaleao": true
   },
   {
    "nome": "54-fluxo-criativo",
@@ -710,7 +746,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.4,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "55-camaleao-de-massinha",
@@ -728,7 +765,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.4,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "56-estudio-em-miniatura",
@@ -748,7 +786,8 @@
    "foco_y": 0.45,
    "pessoas": [
     "ilustracao-varias-pessoas"
-   ]
+   ],
+   "camaleao": true
   },
   {
    "nome": "57-corrida-do-pixel",
@@ -766,7 +805,8 @@
    ],
    "foco": 0.6,
    "foco_y": 0.45,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "58-oficina-de-interfaces",
@@ -788,7 +828,8 @@
    "pessoas": [
     "ilustracao-mulher-cabelo-curto"
    ],
-   "nota": "personagem 3D, rosto diferente do casal"
+   "nota": "personagem 3D, rosto diferente do casal",
+   "camaleao": true
   },
   {
    "nome": "59-entrega-em-dobradura",
@@ -806,7 +847,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.35,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "60-sala-de-edicao-ilustrada",
@@ -825,7 +867,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.45,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "61-nucleo-de-processamento",
@@ -846,7 +889,8 @@
    "foco": 0.5,
    "foco_y": 0.45,
    "nota": "o camaleão aparece cortado nas bordas: não destacar",
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "62-busca-semantica",
@@ -864,7 +908,8 @@
    "foco": 0.7,
    "foco_y": 0.6,
    "pessoas": [],
-   "nota": "tem a logo da Agência Colors no canto superior esquerdo; recortar à direita (foco 0.7 ou mais)"
+   "nota": "tem a logo da Agência Colors no canto superior esquerdo; recortar à direita (foco 0.7 ou mais)",
+   "camaleao": false
   },
   {
    "nome": "63-arquitetura-de-apps",
@@ -884,7 +929,8 @@
    "foco": 0.5,
    "foco_y": 0.15,
    "nota": "manter o camaleão inteiro no recorte (foco_y baixo)",
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "64-sinal-em-transito",
@@ -902,7 +948,8 @@
    ],
    "foco": 0.45,
    "foco_y": 0.5,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "65-nuvem-modular",
@@ -920,7 +967,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.35,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "66-escamas-parametricas",
@@ -938,7 +986,8 @@
    ],
    "foco": 0.6,
    "foco_y": 0.5,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "67-orbita-construtiva",
@@ -955,7 +1004,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.5,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "68-cartaz-em-camadas",
@@ -972,7 +1022,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.5,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "69-ritmo-modular",
@@ -989,7 +1040,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.5,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   },
   {
    "nome": "70-prisma-de-impressao",
@@ -1006,7 +1058,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.5,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "71-olho-cromatico",
@@ -1025,7 +1078,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.4,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": true
   },
   {
    "nome": "72-sistema-elastico",
@@ -1042,7 +1096,8 @@
    ],
    "foco": 0.5,
    "foco_y": 0.5,
-   "pessoas": []
+   "pessoas": [],
+   "camaleao": false
   }
  ]
 }
