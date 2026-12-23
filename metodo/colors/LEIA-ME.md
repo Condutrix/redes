@@ -49,3 +49,7 @@ Exemplo completo dos 3 posts de um dia: `colors/exemplo-posts.json`.
 - `fontes/`: Space Grotesk (títulos), Inter (textos), Kanit (só na logo).
 - `cores.json` e `cores.css`: paleta oficial (laranja #FF5A1F, grafite #262A33, âmbar #FFC233, laranja claro #FF8A12, amarelo #FFD60A; degradê da logo #FF4700, #FFAB42, #FFD60A).
 - `camaleao-dourado.png`, `cenas/`, `fundos/`, `icones.json`: arquivos da versão 2, mantidos para consulta.
+
+## Rostos no acervo (regra de 23/12/2026)
+
+O kit tem um casal (mulher de cabelo cacheado e homem de barba e óculos) que aparece na maior parte das fotos com gente. O Wesley pediu para não repetir as mesmas pessoas: não repetir rosto na mesma semana, e o casal entra no máximo em 1 post por lote. O campo `pessoas` do acervo.json diz quem aparece em cada imagem (lista vazia = sem pessoa) e o gerador avisa quando um rosto se repete no lote. Prefira imagens sem pessoa ou com outras pessoas.
